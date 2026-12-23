@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#082052">
+<title>Bhatti Bricks</title>
+<style>
+:root{
+  --navy:#082052;
+  --navy2:#051538;
+  --blue:#123473;
+  --cream:#F8F0E5;
+  --cream2:#EFE4D4;
+  --w:#FFFFFF;
+  --tx:#141A29;
+  --mu:#6C6860;
+  --ln:#E2D6C5;
+  --g:#146C43;
+  --gl:#E6F4EC;
+  --red:#B91C1C;
+  --redl:#FDECEC;
+  --blu:#082052;
+  --card-sh:0 2px 12px rgba(8,32,82,.08);
+}
+body.dark{
+  --navy:#06183F;
+  --navy2:#030D24;
+  --blue:#0E285C;
+  --cream:#0B1324;
+  --cream2:#121D33;
+  --w:#111C32;
+  --tx:#F3EADF;
+  --mu:#9AA3B5;
+  --ln:#22304D;
+  --g:#34A86B;
+  --gl:#122B20;
+  --red:#F06565;
+  --redl:#32161A;
+  --blu:#7AA7FF;
+  --card-sh:0 2px 12px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;
+  background:var(--cream);color:var(--tx);font-size:16px;line-height:1.4;
+  -webkit-font-smoothing:antialiased;transition:background .2s,color .2s;
+}
+.app{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:92px;position:relative;}
+
+/* ---------- TOP BAR ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:var(--navy);color:#F8F0E5;
+  padding:14px 16px;
+  padding-top:calc(14px + env(safe-area-inset-top));
+  display:flex;align-items:center;gap:11px;
+  box-shadow:0 3px 16px rgba(8,32,82,.35);
+}
+.topbar .brand-wrap{flex:1;min-width:0;}
+.topbar .brand{font-size:10.5px;opacity:.78;font-weight:700;letter-spacing:.7px;text-transform:uppercase;}
+.topbar h1{margin:0;font-size:18px;font-weight:800;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#F8F0E5;}
+.gear-btn{
+  background:rgba(248,240,229,.14);border:1px solid rgba(248,240,229,.2);
+  color:#F8F0E5;width:42px;height:42px;border-radius:12px;font-size:19px;
+  cursor:pointer;flex-shrink:0;line-height:1;
+}
+.gear-btn:active{background:rgba(248,240,229,.28);}
+
+/* ---------- CARDS ---------- */
+.card{
+  background:var(--w);border-radius:16px;padding:16px;margin:12px;
+  box-shadow:var(--card-sh);border:1px solid var(--ln);
+}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;}
+.card-title{font-size:15px;font-weight:800;color:var(--navy);}
+body.dark .card-title{color:#CBD8F6;}
+.muted{color:var(--mu);}
+.small{font-size:12.5px;}
+.divider{height:1px;background:var(--ln);margin:12px 0;}
+
+/* ---------- SUMMARY (home) ---------- */
+.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.sum-item{
+  border-radius:13px;padding:13px 14px;border:1px solid var(--ln);
+  background:var(--cream2);
+}
+.sum-item span{display:block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--mu);margin-bottom:4px;}
+.sum-item b{font-size:19px;font-weight:800;display:block;}
+.sum-item.green b{color:var(--g);}
+.sum-item.red b{color:var(--red);}
+.sum-item.blue b{color:var(--navy);}
+body.dark .sum-item.blue b{color:#8FB2FF;}
+
+/* ---------- RECENT ACTIVITY ---------- */
+.recent-item{
+  display:flex;align-items:center;gap:11px;
+  padding:11px 0;border-bottom:1px dashed var(--ln);
+}
+.recent-item:last-child{border-bottom:none;}
+.recent-icon{
+  width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:17px;flex-shrink:0;
+}
+.recent-icon.p{background:var(--gl);}
+.recent-icon.b{background:var(--cream2);}
+.recent-main{flex:1;min-width:0;}
+.recent-main b{font-size:14.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.recent-main span{font-size:12px;color:var(--mu);font-weight:700;}
+.recent-val{font-size:14px;font-weight:800;white-space:nowrap;}
+.recent-val.p{color:var(--g);}
+.recent-val.b{color:var(--navy);}
+body.dark .recent-val.b{color:#8FB2FF;}
+
+/* ---------- CONTACT CARDS ---------- */
+.cat-header{
+  display:flex;align-items:center;gap:8px;
+  font-size:14px;font-weight:800;color:var(--navy);
+  margin:18px 12px 6px;padding-bottom:4px;
+  border-bottom:2px solid var(--ln);
+}
+body.dark .cat-header{color:#CBD8F6;}
+.cat-header .count{
+  background:var(--cream2);color:var(--navy);
+  font-size:11px;padding:2px 8px;border-radius:999px;margin-left:auto;
+}
+body.dark .cat-header .count{color:#CBD8F6;}
+.contact-card{
+  background:var(--w);border:1px solid var(--ln);border-radius:14px;
+  padding:13px 14px;margin:8px 12px;box-shadow:0 2px 6px rgba(8,32,82,.05);
+  cursor:pointer;transition:transform .06s ease, box-shadow .1s;
+  display:flex;align-items:center;gap:12px;
+}
+.contact-card:active{transform:scale(.99);}
+.cc-avatar{
+  width:42px;height:42px;border-radius:12px;background:var(--navy);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:800;color:#F8F0E5;flex-shrink:0;
+}
+.cc-body{flex:1;min-width:0;}
+.cc-name{font-size:15.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cc-phone{font-size:12px;color:var(--mu);font-weight:700;margin-top:1px;}
+.cc-badge{
+  font-size:12px;font-weight:800;padding:5px 10px;border-radius:9px;
+  white-space:nowrap;flex-shrink:0;
+}
+.cc-badge.g{background:var(--gl);color:var(--g);}
+.cc-badge.r{background:var(--redl);color:var(--red);}
+.cc-badge.n{background:var(--cream2);color:var(--mu);}
+
+/* ---------- BIG DETAIL CARD ---------- */
+.big-card{
+  background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 100%);
+  color:#F8F0E5;border-radius:18px;padding:18px;margin:12px;
+  box-shadow:0 4px 20px rgba(8,32,82,.28);
+}
+.bc-name{font-size:21px;font-weight:800;letter-spacing:.2px;}
+.bc-phone{font-size:13px;opacity:.85;font-weight:700;margin-top:2px;}
+.bc-cat{
+  display:inline-block;background:rgba(248,240,229,.18);
+  padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;
+  margin-top:8px;letter-spacing:.3px;text-transform:uppercase;
+}
+.bc-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;}
+.bc-stat{
+  background:rgba(248,240,229,.12);border-radius:10px;padding:9px 11px;
+  border:1px solid rgba(248,240,229,.12);
+}
+.bc-stat span{display:block;font-size:10px;opacity:.82;font-weight:800;text-transform:uppercase;letter-spacing:.3px;}
+.bc-stat b{font-size:16px;font-weight:800;display:block;margin-top:2px;}
+.bc-status{
+  margin-top:14px;padding:14px;border-radius:12px;
+  font-weight:800;font-size:16px;text-align:center;
+  background:#F8F0E5;
+}
+.bc-status.g{color:var(--g);}
+.bc-status.r{color:var(--red);}
+.bc-status.n{color:#555;}
+.bc-status small{display:block;font-size:12.5px;font-weight:700;margin-top:4px;opacity:.85;}
+
+/* ---------- BIG ACTION BUTTONS ---------- */
+.action-row{display:flex;gap:10px;margin:12px;}
+
+.btn{
+  display:block;width:100%;padding:14px;border-radius:14px;border:none;
+  background:var(--navy);color:#F8F0E5;font-size:16px;font-weight:800;
+  cursor:pointer;font-family:inherit;transition:transform .06s,background .15s;
+}
+.btn:active{background:var(--navy2);transform:scale(.985);}
+.btn.big{padding:17px;font-size:17px;}
+.btn.green{background:var(--g);color:#fff;}
+.btn.green:active{background:#0F5232;}
+.btn.blue{background:var(--blue);color:#fff;}
+.btn.blue:active{background:var(--navy2);}
+.btn.ghost{background:var(--cream2);color:var(--navy);border:2px solid var(--ln);}
+body.dark .btn.ghost{color:#CBD8F6;}
+.btn.ghost:active{background:#E3D5C0;}
+.btn.danger{background:var(--red);color:#fff;}
+.btn.danger:active{background:#8E1414;}
+.btn.small-btn{width:auto;display:inline-block;padding:9px 15px;font-size:13.5px;}
+
+/* ---------- HISTORY ROW ---------- */
+.entry{display:flex;gap:10px;padding:13px 0;border-bottom:1px dashed var(--ln);}
+.entry:last-child{border-bottom:none;}
+.entry-main{flex:1;min-width:0;}
+.entry-top{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:4px;}
+.entry-tag{
+  display:inline-block;font-size:10.5px;font-weight:800;
+  padding:2px 7px;border-radius:6px;letter-spacing:.3px;text-transform:uppercase;
+}
+.entry-tag.p{background:var(--gl);color:var(--g);}
+.entry-tag.b{background:#E3ECFA;color:var(--navy);}
+body.dark .entry-tag.b{background:#1A2C52;color:#9BB8FF;}
+.entry-date{font-size:12px;color:var(--mu);font-weight:800;flex-shrink:0;}
+.entry-val{font-size:16px;font-weight:800;}
+.entry-note{font-size:12px;color:var(--mu);margin-top:3px;font-weight:600;font-style:italic;}
+.entry-total{font-size:11.5px;font-weight:700;color:var(--mu);margin-top:5px;}
+.entry-actions{display:flex;flex-direction:column;gap:6px;}
+.icon-btn{
+  background:var(--cream2);border:1px solid var(--ln);border-radius:10px;
+  width:40px;height:38px;font-size:15px;cursor:pointer;line-height:1;
+}
+.icon-btn:active{background:#E3D5C0;}
+
+/* ---------- FORMS ---------- */
+label{
+  display:block;font-size:12px;font-weight:800;color:var(--mu);
+  margin:14px 0 6px;text-transform:uppercase;letter-spacing:.5px;
+}
+input,select,textarea{
+  width:100%;padding:14px;border-radius:12px;
+  border:2px solid var(--ln);background:var(--cream2);
+  font-size:17px;font-weight:700;color:var(--tx);
+  font-family:inherit;outline:none;
+  -webkit-appearance:none;appearance:none;
+}
+textarea{resize:none;min-height:64px;}
+input::placeholder,textarea::placeholder{color:#A89F92;font-weight:600;}
+input:focus,textarea:focus{border-color:var(--navy);background:var(--w);}
+body.dark input,body.dark textarea,body.dark select{background:#0E182C;border-color:var(--ln);color:var(--tx);}
+body.dark input:focus,body.dark textarea:focus{border-color:#8FB2FF;background:#14223D;}
+
+/* ---------- SEARCH ROW ---------- */
+.search-row{display:flex;gap:8px;margin:12px;align-items:stretch;}
+.cat-select{
+  width:auto;min-width:112px;padding:12px 6px;font-size:13px;font-weight:800;
+  background:var(--w);border:2px solid var(--ln);border-radius:12px;
+  color:var(--tx);flex-shrink:0;
+}
+.search-row .search-wrap{flex:1;margin:0;position:relative;}
+.search-row .search-wrap input{padding-left:38px;background:var(--w);}
+.search-row .search-wrap::before{
+  content:'🔍';position:absolute;left:12px;top:50%;transform:translateY(-50%);
+  font-size:14px;opacity:.55;pointer-events:none;
+}
+
+/* ---------- ADD BUTTON ---------- */
+.add-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:calc(100% - 24px);margin:12px;padding:15px;
+  border-radius:14px;border:2px dashed var(--navy);
+  background:transparent;color:var(--navy);
+  font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;
+}
+body.dark .add-btn{color:#8FB2FF;border-color:#8FB2FF;}
+.add-btn:active{background:var(--cream2);}
+
+/* ---------- EMPTY ---------- */
+.empty{text-align:center;color:var(--mu);padding:24px 10px;font-size:14px;font-weight:600;}
+
+/* ---------- TOTAL ROW ---------- */
+.total-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:11px 13px;margin-top:8px;background:var(--cream2);
+  border-radius:11px;font-weight:800;font-size:14.5px;border:1px solid var(--ln);
+}
+
+/* ---------- RATE BLOCK ---------- */
+.rate-block{background:var(--cream2);border:1px solid var(--ln);border-radius:14px;padding:14px;margin-top:12px;}
+.rate-name{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:10px;}
+body.dark .rate-name{color:#CBD8F6;}
+.rate-row{display:flex;align-items:center;gap:8px;}
+.rate-row input{text-align:center;}
+.rate-row span{font-weight:800;font-size:14px;color:var(--mu);white-space:nowrap;}
+
+/* ---------- TOGGLE SWITCH ---------- */
+.switch-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 0;border-bottom:1px dashed var(--ln);
+}
+.switch-row:last-child{border-bottom:none;}
+.switch-row .label{font-size:15px;font-weight:800;}
+.switch{position:relative;width:50px;height:28px;flex-shrink:0;}
+.switch input{opacity:0;width:0;height:0;position:absolute;}
+.switch .slider{
+  position:absolute;inset:0;background:#ccc;border-radius:999px;
+  transition:.2s;cursor:pointer;
+}
+.switch .slider::before{
+  content:'';position:absolute;left:3px;top:3px;
+  width:22px;height:22px;background:#fff;border-radius:50%;
+  transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3);
+}
+.switch input:checked + .slider{background:var(--navy);}
+.switch input:checked + .slider::before{transform:translateX(22px);}
+
+/* ---------- OVERLAY / MODAL ---------- */
+.overlay{
+  position:fixed;inset:0;background:rgba(8,20,45,.65);
+  display:none;align-items:flex-end;justify-content:center;z-index:100;
+  backdrop-filter:blur(3px);
+}
+.overlay.show{display:flex;}
+.modal{
+  background:var(--w);width:100%;max-width:480px;
+  border-radius:22px 22px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));
+  max-height:94vh;overflow-y:auto;animation:up .22s ease;
+}
+@keyframes up{from{transform:translateY(50px);opacity:.5;}to{transform:translateY(0);opacity:1;}}
+.modal h3{margin:0 0 4px;font-size:18px;color:var(--navy);font-weight:800;}
+body.dark .modal h3{color:#CBD8F6;}
+.modal .mhint{
+  margin-top:8px;background:var(--cream2);border:1px dashed var(--ln);
+  border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700;color:var(--mu);
+  text-align:center;
+}
+.modal .row{display:flex;gap:10px;margin-top:18px;}
+.modal .row .btn{margin-top:0;flex:1;}
+
+/* ---------- LOCK SCREEN ---------- */
+.lockscreen{
+  position:fixed;inset:0;z-index:300;
+  background:linear-gradient(160deg,var(--navy) 0%,var(--blue) 100%);
+  display:none;align-items:center;justify-content:center;padding:24px;
+}
+.lockscreen.show{display:flex;}
+.lock-box{
+  background:#fff;border-radius:22px;padding:28px 22px;max-width:360px;width:100%;
+  text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35);
+}
+.lock-icon{font-size:44px;margin-bottom:8px;}
+.lock-box h2{margin:0 0 4px;font-size:19px;color:var(--navy);font-weight:800;}
+.lock-box p{margin:0 0 18px;color:#6C6860;font-size:13.5px;font-weight:700;}
+.lock-box input{text-align:center;letter-spacing:8px;font-size:22px;padding:16px;margin-bottom:14px;}
+.lock-err{color:#B91C1C;font-size:13px;font-weight:800;min-height:18px;margin-top:6px;}
+
+/* ---------- TOAST ---------- */
+#toast{
+  position:fixed;left:50%;bottom:100px;transform:translate(-50%,20px);
+  background:var(--navy);color:#F8F0E5;padding:12px 20px;border-radius:999px;
+  font-size:14px;font-weight:800;opacity:0;pointer-events:none;
+  transition:opacity .2s,transform .2s;z-index:400;max-width:90%;
+  text-align:center;box-shadow:0 4px 16px rgba(8,32,82,.45);
+}
+#toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* ---------- SETTINGS ITEMS ---------- */
+.set-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:13px 0;border-bottom:1px dashed var(--ln);cursor:pointer;
+}
+.set-item:last-child{border-bottom:none;}
+.set-item .lbl{font-size:15px;font-weight:700;}
+.set-item .arrow{color:var(--mu);font-size:18px;}
+
+/* ---------- DAY CARD (All Details) ---------- */
+.day-card{
+  border:1px solid var(--ln);border-radius:14px;padding:14px;margin-top:12px;
+  background:var(--cream2);
+}
+.day-head{
+  display:flex;justify-content:space-between;align-items:center;
+  font-weight:800;font-size:15px;color:var(--navy);padding-bottom:8px;
+  border-bottom:1px solid var(--ln);margin-bottom:8px;
+}
+body.dark .day-head{color:#CBD8F6;}
+.day-row{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;padding:4px 0;}
+.day-row span{color:var(--mu);}
+.day-entries{margin-top:8px;padding-top:8px;border-top:1px dashed var(--ln);}
+.day-entry-item{
+  display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;
+  padding:4px 0;color:var(--tx);
+}
+.day-entry-item span{color:var(--mu);}
+
+/* ---------- BOTTOM NAV ---------- */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;
+  background:var(--w);border-top:1px solid var(--ln);
+  display:flex;gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom));
+  box-shadow:0 -3px 16px rgba(8,32,82,.12);z-index:40;
+}
+.bnav-btn{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 10px;border-radius:12px;border:2px solid var(--ln);
+  background:var(--cream2);color:var(--navy);font-weight:800;font-size:14.5px;
+  cursor:pointer;font-family:inherit;
+}
+body.dark .bnav-btn{color:#CBD8F6;}
+.bnav-btn.active{
+  background:var(--navy);color:#F8F0E5;border-color:var(--navy);
+}
+.bnav-btn .ico{font-size:17px;line-height:1;}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand">Bhatti Bricks </div>
+      <h1 id="hName">Bhatti Bricks </h1>
+    </div>
+    <button class="gear-btn" id="btnGear">⚙️</button>
+  </header>
+  <main id="main"></main>
+
+  <nav class="bottom-nav" id="bottomNav">
+    <button class="bnav-btn" data-bnav="home"><span class="ico">🏠</span><span>Home</span></button>
+    <button class="bnav-btn" data-bnav="alldetails"><span class="ico">📊</span><span>All Details</span></button>
+  </nav>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal"></div>
+</div>
+
+<div class="lockscreen" id="lockScreen">
+  <div class="lock-box">
+    <div class="lock-icon">🔒</div>
+    <h2 id="lockTitle">Bhatti Bricks Expert</h2>
+    <p>PIN daalo</p>
+    <input type="password" id="lockPin" inputmode="numeric" maxlength="6" placeholder="••••">
+    <button class="btn big" id="lockBtn">Unlock</button>
+    <div class="lock-err" id="lockErr"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ============================================================
+   Bhatti Bricks Expert — v6
+   Theme: #F8F0E5 (Cream) + #082052 (Navy)
+   ============================================================ */
+
+const LS_KEY = 'bhatti_expert_v2';
+
+const CATS = {
+  lane:    { name: 'Brick Lane Wala',    short: 'Lane',    emoji: '🚚' },
+  nikalne: { name: 'Brick Nikalne Wala', short: 'Nikalne', emoji: '🧱' }
+};
+
+let state = {
+  bhattiName: 'Bhatti Bricks Expert',
+  rates: {
+    nikalne: { qty: 1000, amount: 1200 },
+    lane:    { qty: 100,  amount: 45 }
+  },
+  contacts: [],
+  entries: [],
+  settings: { pin: '', darkMode: false }
+};
+
+let currentView = 'home';
+let currentParam = null;
+let prevView = 'home';
+let prevParam = null;
+let searchQuery = '';
+let catFilter = '';
+let modalMode = null;
+let modalData = {};
+let detailDateFilter = '';
+
+/* ---------- HELPERS ---------- */
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function todayStr(){
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function fmtDate(s){
+  if(!s) return '';
+  const p = String(s).split('-');
+  return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : s;
+}
+function fmtMoney(n){ return '₹' + Math.round(Number(n)||0).toLocaleString('en-IN'); }
+function fmtNum(n){ return Math.round(Number(n)||0).toLocaleString('en-IN'); }
+function esc(s){
+  return String(s).replace(/[&<>"']/g, m => (
+    { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]
+  ));
+}
+function currentRate(cat){ return state.rates[cat].amount / state.rates[cat].qty; }
+function getContact(id){ return state.contacts.find(c => c.id === id); }
+function getEntry(id){ return state.entries.find(e => e.id === id); }
+
+/* ---------- STORAGE ---------- */
+function normalize(){
+  if(!state || typeof state !== 'object') state = {};
+  if(!state.settings || typeof state.settings !== 'object') state.settings = { pin: '', darkMode: false };
+  if(!state.rates || typeof state.rates !== 'object') state.rates = {};
+
+  const defs = { nikalne: { qty:1000, amount:1200 }, lane: { qty:100, amount:45 } };
+  ['nikalne','lane'].forEach(cat => {
+    const d = defs[cat];
+    const r = state.rates[cat] || {};
+    state.rates[cat] = {
+      qty: Number(r.qty) > 0 ? Number(r.qty) : d.qty,
+      amount: Number(r.amount) > 0 ? Number(r.amount) : d.amount
+    };
+  });
+
+  if(typeof state.bhattiName !== 'string' || !state.bhattiName.trim()){
+    state.bhattiName = 'Bhatti Bricks Expert';
+  }
+  if(typeof state.settings.pin !== 'string') state.settings.pin = '';
+  state.settings.darkMode = !!state.settings.darkMode;
+
+  if(!Array.isArray(state.contacts)) state.contacts = [];
+  if(!Array.isArray(state.entries)) state.entries = [];
+
+  state.contacts = state.contacts
+    .filter(c => c && typeof c === 'object' && c.name && String(c.name).trim())
+    .map(c => ({
+      id: c.id || uid(),
+      name: String(c.name).trim(),
+      phone: String(c.phone || '').trim(),
+      category: (c.category === 'lane') ? 'lane' : 'nikalne',
+      createdAt: Number(c.createdAt) || Date.now()
+    }));
+
+  const validIds = new Set(state.contacts.map(c => c.id));
+  state.entries = state.entries
+    .filter(e => e && typeof e === 'object' && validIds.has(e.contactId))
+    .map(e => {
+      const c = state.contacts.find(x => x.id === e.contactId);
+      const type = (e.type === 'brick') ? 'brick' : 'paise';
+      return {
+        id: e.id || uid(),
+        contactId: e.contactId,
+        category: c ? c.category : 'nikalne',
+        type: type,
+        amount: type === 'paise' ? (Number(e.amount) || 0) : 0,
+        bricks: type === 'brick' ? Math.round(Number(e.bricks) || 0) : 0,
+        ratePerBrick: type === 'brick'
+          ? (Number(e.ratePerBrick) > 0 ? Number(e.ratePerBrick) : (state.rates[c ? c.category : 'nikalne'].amount / state.rates[c ? c.category : 'nikalne'].qty))
+          : 0,
+        date: e.date || todayStr(),
+        note: String(e.note || '').trim(),
+        createdAt: Number(e.createdAt) || Date.now()
+      };
+    });
+}
+
+function load(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(raw){
+      const d = JSON.parse(raw);
+      if(d && typeof d === 'object') state = d;
+    }
+  }catch(err){ console.warn('Load fail', err); }
+  normalize();
+}
+
+function save(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+  catch(err){ alert('Data save nahi ho paya: ' + err.message); }
+}
+
+/* ---------- CALCULATIONS ---------- */
+function calcContact(contactId){
+  const entries = state.entries.filter(e => e.contactId === contactId);
+  let totalPaise = 0, totalBricks = 0, kaamValue = 0;
+  for(const e of entries){
+    if(e.type === 'paise') totalPaise += Number(e.amount) || 0;
+    else if(e.type === 'brick'){
+      totalBricks += Number(e.bricks) || 0;
+      kaamValue += (Number(e.bricks) || 0) * (Number(e.ratePerBrick) || 0);
+    }
+  }
+  const baaki = kaamValue - totalPaise;
+  return { totalPaise, totalBricks, kaamValue, baaki, entries };
+}
+
+function calcAllTotals(){
+  let totalDena = 0, totalLena = 0, todayBricks = 0, todayPaise = 0;
+  let totalBricksAll = 0, totalPaiseAll = 0, totalKaamAll = 0;
+  const today = todayStr();
+  for(const c of state.contacts){
+    const r = calcContact(c.id);
+    if(r.baaki > 0.5) totalDena += r.baaki;
+    else if(r.baaki < -0.5) totalLena += -r.baaki;
+    totalBricksAll += r.totalBricks;
+    totalPaiseAll += r.totalPaise;
+    totalKaamAll += r.kaamValue;
+  }
+  for(const e of state.entries){
+    if(e.date === today){
+      if(e.type === 'brick') todayBricks += e.bricks;
+      else todayPaise += e.amount;
+    }
+  }
+  return { totalDena, totalLena, todayBricks, todayPaise, totalBricksAll, totalPaiseAll, totalKaamAll };
+}
+
+function historyWithBalance(entries){
+  const sorted = entries.slice().sort((a,b) => {
+    if(a.date !== b.date) return a.date.localeCompare(b.date);
+    return (a.createdAt || 0) - (b.createdAt || 0);
+  });
+  let cumPaise = 0, cumBricks = 0, cumKaam = 0;
+  return sorted.map(e => {
+    if(e.type === 'paise') cumPaise += e.amount;
+    else {
+      cumBricks += e.bricks;
+      cumKaam += e.bricks * e.ratePerBrick;
+    }
+    return {
+      entry: e,
+      cumPaise: cumPaise,
+      cumBricks: cumBricks,
+      cumKaam: cumKaam,
+      balance: cumKaam - cumPaise
+    };
+  });
+}
+
+function recentActivity(limit = 5){
+  return state.entries
+    .slice()
+    .sort((a,b) => (b.createdAt||0) - (a.createdAt||0))
+    .slice(0, limit);
+}
+
+/* ---------- BALANCE DISPLAY ---------- */
+function badgeHTML(contactId){
+  const c = getContact(contactId);
+  if(!c) return '';
+  const r = calcContact(contactId);
+  if(r.baaki > 0.5) return '<span class="cc-badge g">Dena ' + fmtMoney(r.baaki) + '</span>';
+  if(r.baaki < -0.5) return '<span class="cc-badge r">Lena ' + fmtMoney(-r.baaki) + '</span>';
+  return '<span class="cc-badge n">Barabar</span>';
+}
+
+function bigStatusHTML(contactId){
+  const c = getContact(contactId);
+  if(!c) return '';
+  const r = calcContact(contactId);
+  if(r.baaki > 0.5){
+    return '<div class="bc-status g">Mujhe dene hain ' + fmtMoney(r.baaki) + '</div>';
+  }
+  if(r.baaki < -0.5){
+    const rate = currentRate(c.category);
+    const bricksBaaki = Math.round((-r.baaki) / rate);
+    return '<div class="bc-status r">Mujhe lene hain ' + fmtMoney(-r.baaki) +
+           '<small>' + fmtNum(bricksBaaki) + ' brick baaki (aaj ke rate se)</small></div>';
+  }
+  return '<div class="bc-status n">Hisab barabar</div>';
+}
+
+/* ---------- TOAST ---------- */
+let toastTimer = null;
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+/* ============================================================
+   HTML BUILDERS
+   ============================================================ */
+function entryRowHTML(item){
+  const e = item.entry;
+  const isPaise = e.type === 'paise';
+
+  const tag = isPaise
+    ? '<span class="entry-tag p">Paise Diye</span>'
+    : '<span class="entry-tag b">Brick Mili</span>';
+
+  const entryValue = isPaise ? e.amount : (e.bricks * e.ratePerBrick);
+
+  const val = isPaise
+    ? '₹' + fmtNum(e.amount)
+    : fmtNum(e.bricks) + ' brick × ₹' + Number(e.ratePerBrick).toFixed(2) + ' = ₹' + fmtNum(entryValue);
+
+  const cumLine = isPaise
+    ? 'Ab tak diye: ₹' + fmtNum(item.cumPaise)
+    : 'Ab tak total: ' + fmtNum(item.cumBricks) + ' brick · ₹' + fmtNum(item.cumKaam);
+
+  const noteHTML = e.note ? '<div class="entry-note">📝 ' + esc(e.note) + '</div>' : '';
+
+  return '' +
+  '<div class="entry">' +
+    '<div class="entry-main">' +
+      '<div class="entry-top">' + tag + '<span class="entry-date">' + fmtDate(e.date) + '</span></div>' +
+      '<div class="entry-val">' + val + '</div>' +
+      noteHTML +
+      '<div class="entry-total">' + cumLine + '</div>' +
+    '</div>' +
+    '<div class="entry-actions">' +
+      '<button class="icon-btn" data-edit-entry="' + e.id + '">✏️</button>' +
+      '<button class="icon-btn" data-del-entry="' + e.id + '">🗑️</button>' +
+    '</div>' +
+  '</div>';
+}
+
+function contactCardHTML(c){
+  const initial = c.name.trim().charAt(0).toUpperCase() || '?';
+  return '' +
+  '<div class="contact-card" data-contact-id="' + c.id + '">' +
+    '<div class="cc-avatar">' + initial + '</div>' +
+    '<div class="cc-body">' +
+      '<div class="cc-name">' + esc(c.name) + '</div>' +
+      (c.phone ? '<div class="cc-phone">📞 ' + esc(c.phone) + '</div>' : '') +
+    '</div>' +
+    badgeHTML(c.id) +
+  '</div>';
+}
+
+function categorySectionHTML(cat, contacts){
+  if(catFilter && catFilter !== cat) return '';
+  const catInfo = CATS[cat];
+  const filtered = contacts.filter(c => c.category === cat);
+  const q = (searchQuery || '').trim().toLowerCase();
+  const shown = filtered.filter(c => {
+    if(!q) return true;
+    return c.name.toLowerCase().includes(q) || (c.phone && c.phone.toLowerCase().includes(q));
+  });
+
+  let html = '<div class="cat-header">' + catInfo.emoji + ' ' + catInfo.name +
+             '<span class="count">' + shown.length + '</span></div>';
+
+  if(!shown.length){
+    html += '<div class="empty">' + (q ? 'Koi naam nahi mila' : 'Abhi koi worker nahi hai') + '</div>';
+  } else {
+    html += shown.map(contactCardHTML).join('');
+  }
+  return html;
+}
+
+/* ============================================================
+   VIEWS
+   ============================================================ */
+
+/* ---------- HOME ---------- */
+function viewHome(){
+  const t = calcAllTotals();
+  const recent = recentActivity(5);
+
+  let recentHTML = '';
+  if(!recent.length){
+    recentHTML = '<div class="empty">Abhi koi entry nahi hai. Kisi naam par click karke paise ya brick add karo.</div>';
+  } else {
+    recentHTML = recent.map(e => {
+      const c = getContact(e.contactId);
+      const name = c ? c.name : '?';
+      const isPaise = e.type === 'paise';
+      const icon = isPaise ? '<div class="recent-icon p">💰</div>' : '<div class="recent-icon b">🧱</div>';
+      const val = isPaise
+        ? '<div class="recent-val p">' + fmtMoney(e.amount) + '</div>'
+        : '<div class="recent-val b">' + fmtNum(e.bricks) + ' brick</div>';
+      return '' +
+      '<div class="recent-item">' + icon +
+        '<div class="recent-main"><b>' + esc(name) + '</b><span>' + fmtDate(e.date) + ' · ' + (isPaise ? 'Paise diye' : 'Brick mili') + '</span></div>' +
+        val +
+      '</div>';
+    }).join('');
+  }
+
+  return '' +
+  '<div class="card">' +
+    '<div class="card-head"><div class="card-title">📊 Summary</div></div>' +
+    '<div class="summary-grid">' +
+      '<div class="sum-item green"><span>Kul Dena Hai</span><b>' + fmtMoney(t.totalDena) + '</b></div>' +
+      '<div class="sum-item red"><span>Kul Lena Hai</span><b>' + fmtMoney(t.totalLena) + '</b></div>' +
+      '<div class="sum-item blue"><span>Aaj Ki Brick</span><b>' + fmtNum(t.todayBricks) + '</b></div>' +
+      '<div class="sum-item blue"><span>Aaj Diye Paise</span><b>' + fmtMoney(t.todayPaise) + '</b></div>' +
+    '</div>' +
+  '</div>' +
+
+  '<div class="card">' +
+    '<div class="card-head"><div class="card-title">🕒 Recent Activity</div><span class="muted small">Last 5</span></div>' +
+    recentHTML +
+  '</div>' +
+
+  '<div class="search-row">' +
+    '<select id="catFilter" class="cat-select">' +
+      '<option value=""' + (catFilter === '' ? ' selected' : '') + '>Sab</option>' +
+      '<option value="lane"' + (catFilter === 'lane' ? ' selected' : '') + '>🚚 Lane</option>' +
+      '<option value="nikalne"' + (catFilter === 'nikalne' ? ' selected' : '') + '>🧱 Nikalne</option>' +
+    '</select>' +
+    '<div class="search-wrap">' +
+      '<input id="searchInput" type="text" placeholder="Naam ya phone..." autocomplete="off" value="' + esc(searchQuery) + '">' +
+    '</div>' +
+  '</div>' +
+
+  '<div id="contactsArea">' +
+    categorySectionHTML('lane', state.contacts) +
+    categorySectionHTML('nikalne', state.contacts) +
+  '</div>' +
+
+  '<button class="add-btn" id="btnAddContact">+ Naya Naam</button>';
+}
+
+/* ---------- DETAIL (Formula box removed) ---------- */
+function viewDetail(contactId){
+  const c = getContact(contactId);
+  if(!c){ go('home'); return ''; }
+
+  const r = calcContact(contactId);
+  const catInfo = CATS[c.category];
+  const items = historyWithBalance(r.entries);
+
+  const historyHTML = items.length
+    ? items.map(entryRowHTML).join('')
+    : '<div class="empty">Abhi koi entry nahi hai. Upar se paise ya brick add karo.</div>';
+
+  return '' +
+  '<div style="display:flex;gap:8px;padding:12px 12px 0;">' +
+    '<button class="btn ghost small-btn" id="btnBack">← Wapas</button>' +
+    '<button class="btn ghost small-btn" id="btnShareWA" style="margin-left:auto;">📲 WhatsApp</button>' +
+    '<button class="btn ghost small-btn" id="btnSharePrint">🖨️ Print</button>' +
+  '</div>' +
+
+  '<div class="big-card">' +
+    '<div class="bc-name">' + esc(c.name) + '</div>' +
+    (c.phone ? '<div class="bc-phone">📞 ' + esc(c.phone) + '</div>' : '') +
+    '<span class="bc-cat">' + catInfo.emoji + ' ' + catInfo.name + '</span>' +
+
+    '<div class="bc-stats">' +
+      '<div class="bc-stat"><span>Kul Paise Diye</span><b>' + fmtMoney(r.totalPaise) + '</b></div>' +
+      '<div class="bc-stat"><span>Kul Brick</span><b>' + fmtNum(r.totalBricks) + '</b></div>' +
+      '<div class="bc-stat"><span>Kaam Ki Keemat</span><b>' + fmtMoney(r.kaamValue) + '</b></div>' +
+      '<div class="bc-stat"><span>Baaki</span><b>' + (r.baaki >= 0 ? '+' : '-') + fmtMoney(Math.abs(r.baaki)) + '</b></div>' +
+    '</div>' +
+
+    bigStatusHTML(contactId) +
+  '</div>' +
+
+  '<div class="action-row">' +
+    '<button class="btn big green" id="btnAddPaise">+ Paise Diye</button>' +
+    '<button class="btn big blue" id="btnAddBrick">+ Brick</button>' +
+  '</div>' +
+
+  '<div class="card">' +
+    '<div class="card-head">' +
+      '<div class="card-title">📜 History (Purani se Nayi)</div>' +
+      '<span class="muted small">' + items.length + ' entry</span>' +
+    '</div>' +
+    historyHTML +
+  '</div>' +
+
+  '<div class="card">' +
+    '<button class="btn ghost" id="btnEditContact">✏️ Contact Edit Karo</button>' +
+    '<button class="btn danger" id="btnDeleteContact" style="margin-top:10px;">🗑️ Contact Delete Karo</button>' +
+  '</div>';
+}
+
+/* ---------- ALL DETAILS (Day-wise + Date filter + Complete Data) ---------- */
+function viewAllDetails(){
+  const t = calcAllTotals();
+
+  // Filter entries by selected date if any
+  const filteredEntries = detailDateFilter
+    ? state.entries.filter(e => e.date === detailDateFilter)
+    : state.entries;
+
+  // Group by date
+  const byDate = {};
+  for(const e of filteredEntries){
+    if(!byDate[e.date]) byDate[e.date] = [];
+    byDate[e.date].push(e);
+  }
+  const dates = Object.keys(byDate).sort((a,b) => b.localeCompare(a));
+
+  let dayCardsHTML = '';
+  if(!dates.length){
+    dayCardsHTML = '<div class="empty">Koi entry nahi mili</div>';
+  } else {
+    dayCardsHTML = dates.map(date => {
+      const list = byDate[date];
+      let paise = 0, bricks = 0, kaam = 0;
+      let laneBricks = 0, nikasiBricks = 0;
+      for(const e of list){
+        if(e.type === 'paise') paise += e.amount;
+        else {
+          bricks += e.bricks;
+          kaam += e.bricks * e.ratePerBrick;
+          if(e.category === 'lane') laneBricks += e.bricks;
+          else nikasiBricks += e.bricks;
+        }
+      }
+      const baaki = kaam - paise;
+      const baakiText = Math.abs(baaki) < 0.5
+        ? 'Barabar'
+        : (baaki > 0 ? 'Dena ' + fmtMoney(baaki) : 'Lena ' + fmtMoney(-baaki));
+      const baakiColor = Math.abs(baaki) < 0.5 ? 'var(--mu)' : (baaki > 0 ? 'var(--g)' : 'var(--red)');
+
+      const entriesListHTML = list
+        .slice()
+        .sort((a,b) => (b.createdAt||0) - (a.createdAt||0))
+        .map(e => {
+          const c = getContact(e.contactId);
+          const cname = c ? c.name : '?';
+          const val = e.type === 'paise'
+            ? fmtMoney(e.amount)
+            : fmtNum(e.bricks) + ' brick (₹' + fmtNum(e.bricks * e.ratePerBrick) + ')';
+          return '<div class="day-entry-item"><span>' + esc(cname) + ' · ' + (e.type === 'paise' ? 'Paise' : 'Brick') + '</span><b>' + val + '</b></div>';
+        }).join('');
+
+      return '' +
+      '<div class="day-card">' +
+        '<div class="day-head"><span>📅 ' + fmtDate(date) + '</span><span>' + list.length + ' entry</span></div>' +
+        '<div class="day-row"><span>Kul Brick</span><b>' + fmtNum(bricks) + ' (🚚 ' + fmtNum(laneBricks) + ' / 🧱 ' + fmtNum(nikasiBricks) + ')</b></div>' +
+        '<div class="day-row"><span>Paise Diye</span><b>' + fmtMoney(paise) + '</b></div>' +
+        '<div class="day-row"><span>Kaam Ki Keemat</span><b>' + fmtMoney(kaam) + '</b></div>' +
+        '<div class="day-row"><span>Din ka Hisab</span><b style="color:' + baakiColor + '">' + baakiText + '</b></div>' +
+        '<div class="day-entries">' + entriesListHTML + '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  return '' +
+  '<div class="card">' +
+    '<div class="card-head"><div class="card-title">📊 All Details (Kul Hisab)</div></div>' +
+    '<div class="summary-grid">' +
+      '<div class="sum-item green"><span>Kul Dena Hai</span><b>' + fmtMoney(t.totalDena) + '</b></div>' +
+      '<div class="sum-item red"><span>Kul Lena Hai</span><b>' + fmtMoney(t.totalLena) + '</b></div>' +
+      '<div class="sum-item blue"><span>Kul Brick</span><b>' + fmtNum(t.totalBricksAll) + '</b></div>' +
+      '<div class="sum-item blue"><span>Kul Paise Diye</span><b>' + fmtMoney(t.totalPaiseAll) + '</b></div>' +
+    '</div>' +
+    '<div class="total-row"><span>Kul Kaam Ki Keemat</span><b>' + fmtMoney(t.totalKaamAll) + '</b></div>' +
+    '<div class="total-row"><span>Total Contacts / Entries</span><b>' + state.contacts.length + ' / ' + state.entries.length + '</b></div>' +
+  '</div>' +
+
+  '<div class="card">' +
+    '<div class="card-head"><div class="card-title">📅 Date-wise Hisab</div></div>' +
+    '<label>Date chuno (khali = sab din)</label>' +
+    '<input type="date" id="detailDateFilter" value="' + detailDateFilter + '">' +
+    (detailDateFilter
+      ? '<button class="btn ghost small-btn" id="btnClearDateFilter" style="margin-top:8px;">✖ Date Filter Hatao</button>'
+      : '') +
+    dayCardsHTML +
+  '</div>';
+}
+
+/* ---------- SETTINGS ---------- */
+function viewSettings(){
+  const n = state.rates.nikalne;
+  const l = state.rates.lane;
+  const pinSet = !!state.settings.pin;
+
+  return '' +
+  '<div style="padding:12px;">' +
+    '<button class="btn ghost small-btn" id="btnSettingsBack">← Wapas</button>' +
+  '</div>' +
+
+  '<div class="card">' +
+    '<div class="card-title">🏭 Bhatti Info</div>' +
+    '<label>Bhatti ka naam</label>' +
+    '<input id="setBhattiName" type="text" value="' + esc(state.bhattiName) + '" placeholder="Bhatti ka naam">' +
+    '<button class="btn" id="btnSaveBhattiName" style="margin-top:12px;">Naam Save Karo</button>' +
+  '</div>' +
+
+  '<div class="card">' +
+    '<div class="card-title">💵 Rate Set Karo</div>' +
+    '<div class="muted small" style="margin-top:4px;">Rate badalne se purani entries ka hisab nahi badlega.</div>' +
+
+    '<div class="rate-block">' +
+      '<div class="rate-name">🚚 Lane Wala</div>' +
+      '<div class="rate-row">' +
+        '<input id="r_l_qty" type="number" inputmode="numeric" min="1" step="1" value="' + l.qty + '">' +
+        '<span>brick = ₹</span>' +
+        '<input id="r_l_amt" type="number" inputmode="decimal" min="1" step="any" value="' + l.amount + '">' +
+      '</div>' +
+      '<div class="muted small" style="margin-top:8px;">Abhi: 1 brick = ₹' + (l.amount / l.qty).toFixed(2) + '</div>' +
+    '</div>' +
+
+    '<div class="rate-block">' +
+      '<div class="rate-name">🧱 Nikalne Wala</div>' +
+      '<div class="rate-row">' +
+        '<input id="r_n_qty" type="number" inputmode="numeric" min="1" step="1" value="' + n.qty + '">' +
+        '<span>brick = ₹</span>' +
+        '<input id="r_n_amt" type="number" inputmode="decimal" min="1" step="any" value="' + n.amount + '">' +
+      '</div>' +
+      '<div class="muted small" style="margin-top:8px;">Abhi: 1 brick = ₹' + (n.amount / n.qty).toFixed(2) + '</div>' +
+    '</div>' +
+
+    '<button class="btn big" id="btnSaveRates" style="margin-top:16px;">Rate Save Karo</button>' +
+  '</div>' +
+
+  '<div class="card">' +
+    '<div class="card-title">💾 Backup</div>' +
+    '<div class="muted small" style="margin-top:4px;">Data phone mein hi save hota hai. Backup zaroor lete raho.</div>' +
+    '<button class="btn" id="btnBackup" style="margin-top:12px;">⬇️ Backup Download</button>' +
+    '<button class="btn ghost" id="btnRestore" style="margin-top:10px;">⬆️ Backup Restore</button>' +
+    '<input type="file" id="fileRestore" accept=".json,application/json" style="display:none">' +
+  '</div>' +
+
+  '<div class="card">' +
+    '<div class="card-title">🔒 PIN Lock</div>' +
+    '<div class="switch-row">' +
+      '<div class="lbl">PIN Lock ' + (pinSet ? '(Set)' : '(Off)') + '</div>' +
+      '<button class="btn small-btn" id="btnSetPin">' + (pinSet ? 'Badlo' : 'Set Karo') + '</button>' +
+    '</div>' +
+    (pinSet ? '<button class="btn ghost" id="btnRemovePin" style="margin-top:10px;">PIN Hatao</button>' : '') +
+  '</div>' +
+
+  '<div class="card">' +
+    '<div class="card-title">🌙 Appearance</div>' +
+    '<div class="switch-row">' +
+      '<div class="lbl">Dark Mode</div>' +
+      '<label class="switch">' +
+        '<input type="checkbox" id="chkDark" ' + (state.settings.darkMode ? 'checked' : '') + '>' +
+        '<span class="slider"></span>' +
+      '</label>' +
+    '</div>' +
+  '</div>' +
+
+  '<div class="card">' +
+    '<div class="card-title">👥 Contacts Manage</div>' +
+    '<div class="muted small" style="margin-top:4px;">Naam, phone ya category badlo, ya delete karo.</div>' +
+    '<div id="settingsContacts" style="margin-top:10px;">' + settingsContactsHTML() + '</div>' +
+  '</div>' +
+
+  '<div class="card">' +
+    '<div class="card-title">🗂️ Data Summary</div>' +
+    '<div class="total-row"><span>Total contacts</span><b>' + state.contacts.length + '</b></div>' +
+    '<div class="total-row"><span>Total entries</span><b>' + state.entries.length + '</b></div>' +
+    '<button class="btn danger" id="btnClearAll" style="margin-top:12px;">🗑️ Sab Data Delete Karo</button>' +
+  '</div>';
+}
+
+function settingsContactsHTML(){
+  if(!state.contacts.length){
+    return '<div class="empty">Koi contact nahi hai</div>';
+  }
+  const order = { lane: 0, nikalne: 1 };
+  return state.contacts
+    .slice()
+    .sort((a,b) => (order[a.category] - order[b.category]) || a.name.localeCompare(b.name))
+    .map(c => {
+      const catInfo = CATS[c.category];
+      return '' +
+      '<div class="set-item" data-settings-contact="' + c.id + '">' +
+        '<div>' +
+          '<div class="lbl">' + esc(c.name) + '</div>' +
+          '<div class="muted small">' + catInfo.emoji + ' ' + catInfo.name + (c.phone ? ' · ' + esc(c.phone) : '') + '</div>' +
+        '</div>' +
+        '<span class="arrow">›</span>' +
+      '</div>';
+    }).join('');
+}
+
+/* ============================================================
+   RENDER & NAVIGATION
+   ============================================================ */
+function pageTitle(){
+  if(currentView === 'home') return state.bhattiName;
+  if(currentView === 'alldetails') return 'All Details';
+  if(currentView === 'detail'){
+    const c = getContact(currentParam);
+    return c ? c.name : 'Detail';
+  }
+  if(currentView === 'settings') return 'Settings';
+  return 'Bhatti Bricks Expert';
+}
+
+function updateBottomNav(){
+  document.querySelectorAll('.bottom-nav .bnav-btn').forEach(b => {
+    const target = b.dataset.bnav;
+    let active = false;
+    if(target === 'home' && currentView === 'home') active = true;
+    if(target === 'alldetails' && currentView === 'alldetails') active = true;
+    b.classList.toggle('active', active);
+  });
+}
+
+function render(){
+  const main = document.getElementById('main');
+  let html = '';
+
+  if(currentView === 'home')          html = viewHome();
+  else if(currentView === 'alldetails') html = viewAllDetails();
+  else if(currentView === 'detail')   html = viewDetail(currentParam);
+  else if(currentView === 'settings') html = viewSettings();
+
+  main.innerHTML = html;
+  document.getElementById('hName').textContent = pageTitle();
+  document.body.classList.toggle('dark', !!state.settings.darkMode);
+  updateBottomNav();
+}
+
+function go(view, param){
+  if(view === 'settings' && currentView !== 'settings'){
+    prevView = currentView;
+    prevParam = currentParam;
+  }
+  currentView = view;
+  currentParam = param || null;
+  render();
+  window.scrollTo(0, 0);
+}
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+function openModal(mode, data){
+  modalMode = mode;
+  modalData = data || {};
+  document.getElementById('modal').innerHTML = renderModalContent();
+  document.getElementById('overlay').classList.add('show');
+}
+
+function closeModal(){
+  document.getElementById('overlay').classList.remove('show');
+  modalMode = null;
+  modalData = {};
+}
+
+function renderModalContent(){
+  const mode = modalMode;
+
+  if(mode === 'add-contact'){
+    return '' +
+    '<h3>+ Naya Naam</h3>' +
+    '<label>Naam</label>' +
+    '<input id="m_name" type="text" placeholder="Jaise: Asif" autocomplete="off">' +
+    '<label>Phone (optional)</label>' +
+    '<input id="m_phone" type="tel" inputmode="tel" placeholder="Mobile number">' +
+    '<label>Category</label>' +
+    '<select id="m_category">' +
+      '<option value="lane">🚚 Brick Lane Wala</option>' +
+      '<option value="nikalne">🧱 Brick Nikalne Wala</option>' +
+    '</select>' +
+    '<div class="row">' +
+      '<button class="btn ghost" onclick="closeModal()">Cancel</button>' +
+      '<button class="btn" id="m_save_contact">Save Karo</button>' +
+    '</div>';
+  }
+
+  if(mode === 'edit-contact'){
+    const c = getContact(modalData.contactId);
+    if(!c) return '';
+    return '' +
+    '<h3>✏️ Contact Edit Karo</h3>' +
+    '<label>Naam</label>' +
+    '<input id="m_name" type="text" value="' + esc(c.name) + '">' +
+    '<label>Phone</label>' +
+    '<input id="m_phone" type="tel" inputmode="tel" value="' + esc(c.phone) + '">' +
+    '<label>Category</label>' +
+    '<select id="m_category">' +
+      '<option value="lane" ' + (c.category === 'lane' ? 'selected' : '') + '>🚚 Brick Lane Wala</option>' +
+      '<option value="nikalne" ' + (c.category === 'nikalne' ? 'selected' : '') + '>🧱 Brick Nikalne Wala</option>' +
+    '</select>' +
+    '<div class="mhint">Category badalne se purani entries apne purane category mein rahengi.</div>' +
+    '<div class="row">' +
+      '<button class="btn ghost" onclick="closeModal()">Cancel</button>' +
+      '<button class="btn" id="m_save_edit_contact">Save Karo</button>' +
+    '</div>';
+  }
+
+  if(mode === 'add-paise'){
+    const c = getContact(modalData.contactId);
+    return '' +
+    '<h3>+ Paise Diye</h3>' +
+    '<div class="mhint">' + (c ? esc(c.name) : '') + '</div>' +
+    '<label>Amount (₹)</label>' +
+    '<input id="m_amount" type="number" inputmode="decimal" min="1" step="any" placeholder="0">' +
+    '<label>Date</label>' +
+    '<input id="m_date" type="date" value="' + todayStr() + '">' +
+    '<label>Note (optional)</label>' +
+    '<textarea id="m_note" placeholder="Jaise: advance diya..."></textarea>' +
+    '<div class="row">' +
+      '<button class="btn ghost" onclick="closeModal()">Cancel</button>' +
+      '<button class="btn green" id="m_save_paise">Save Karo</button>' +
+    '</div>';
+  }
+
+  if(mode === 'add-brick'){
+    const c = getContact(modalData.contactId);
+    const rate = c ? currentRate(c.category) : 0;
+    return '' +
+    '<h3>+ Brick</h3>' +
+    '<div class="mhint">' + (c ? esc(c.name) : '') + '<br>Aaj ka rate: ₹' + rate.toFixed(2) + ' / brick</div>' +
+    '<label>Brick ki ginti</label>' +
+    '<input id="m_bricks" type="number" inputmode="numeric" min="1" step="1" placeholder="0">' +
+    '<div id="m_brick_hint" class="mhint" style="margin-top:8px;">Bricks × rate = ₹0</div>' +
+    '<label>Date</label>' +
+    '<input id="m_date" type="date" value="' + todayStr() + '">' +
+    '<label>Note (optional)</label>' +
+    '<textarea id="m_note" placeholder="Jaise: 200 brick diya..."></textarea>' +
+    '<div class="row">' +
+      '<button class="btn ghost" onclick="closeModal()">Cancel</button>' +
+      '<button class="btn blue" id="m_save_brick">Save Karo</button>' +
+    '</div>';
+  }
+
+  if(mode === 'edit-entry'){
+    const e = getEntry(modalData.entryId);
+    if(!e) return '';
+    const isPaise = e.type === 'paise';
+    const c = getContact(e.contactId);
+    let fields = '';
+    if(isPaise){
+      fields = '' +
+      '<label>Amount (₹)</label>' +
+      '<input id="m_amount" type="number" inputmode="decimal" min="1" step="any" value="' + e.amount + '">';
+    } else {
+      fields = '' +
+      '<label>Brick ki ginti</label>' +
+      '<input id="m_bricks" type="number" inputmode="numeric" min="1" step="1" value="' + e.bricks + '">' +
+      '<div class="mhint" style="margin-top:8px;">Purana rate: ₹' + Number(e.ratePerBrick).toFixed(2) + ' / brick (yahi rahega)</div>';
+    }
+    return '' +
+    '<h3>✏️ Entry Badlo</h3>' +
+    '<div class="mhint">' + (c ? esc(c.name) : '') + ' · ' + (isPaise ? 'Paise Diye' : 'Brick Mili') + '</div>' +
+    fields +
+    '<label>Date</label>' +
+    '<input id="m_date" type="date" value="' + e.date + '">' +
+    '<label>Note</label>' +
+    '<textarea id="m_note">' + esc(e.note || '') + '</textarea>' +
+    '<div class="row">' +
+      '<button class="btn ghost" onclick="closeModal()">Cancel</button>' +
+      '<button class="btn" id="m_save_edit">Save Karo</button>' +
+    '</div>';
+  }
+
+  if(mode === 'set-pin'){
+    return '' +
+    '<h3>🔒 PIN Set Karo</h3>' +
+    '<div class="mhint">4-6 digit ka PIN daalo. App kholte hi PIN maangega.</div>' +
+    '<label>Naya PIN</label>' +
+    '<input id="m_pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••">' +
+    '<label>PIN Dobara</label>' +
+    '<input id="m_pin2" type="password" inputmode="numeric" maxlength="6" placeholder="••••">' +
+    '<div class="row">' +
+      '<button class="btn ghost" onclick="closeModal()">Cancel</button>' +
+      '<button class="btn" id="m_save_pin">Save Karo</button>' +
+    '</div>';
+  }
+
+  return '';
+}
+
+/* ============================================================
+   MODAL SAVE HANDLERS
+   ============================================================ */
+function saveContact(){
+  const name = (document.getElementById('m_name').value || '').trim();
+  const phone = (document.getElementById('m_phone').value || '').trim();
+  const category = document.getElementById('m_category').value;
+
+  if(!name){ toast('Naam likho'); return; }
+  if(!['nikalne','lane'].includes(category)){ toast('Category chuno'); return; }
+
+  state.contacts.push({
+    id: uid(),
+    name: name,
+    phone: phone,
+    category: category,
+    createdAt: Date.now()
+  });
+  save();
+  closeModal();
+  render();
+  toast('✅ Worker add ho gaya');
+}
+
+function saveEditContact(){
+  const c = getContact(modalData.contactId);
+  if(!c) return;
+  const name = (document.getElementById('m_name').value || '').trim();
+  const phone = (document.getElementById('m_phone').value || '').trim();
+  const category = document.getElementById('m_category').value;
+
+  if(!name){ toast('Naam likho'); return; }
+  if(!['nikalne','lane'].includes(category)){ toast('Category chuno'); return; }
+
+  c.name = name;
+  c.phone = phone;
+  c.category = category;
+
+  save();
+  closeModal();
+  render();
+  toast('✅ Contact badal gaya');
+}
+
+function savePaise(){
+  const amount = parseFloat(document.getElementById('m_amount').value);
+  if(!(amount > 0)){ toast('Sahi amount bharo (0 se zyada)'); return; }
+
+  const date = document.getElementById('m_date').value || todayStr();
+  const note = (document.getElementById('m_note').value || '').trim();
+
+  const c = getContact(modalData.contactId);
+  if(!c){ toast('Contact nahi mila'); return; }
+
+  state.entries.push({
+    id: uid(),
+    contactId: c.id,
+    category: c.category,
+    type: 'paise',
+    amount: Math.round(amount * 100) / 100,
+    bricks: 0,
+    ratePerBrick: 0,
+    date: date,
+    note: note,
+    createdAt: Date.now()
+  });
+  save();
+  closeModal();
+  render();
+  toast('✅ Paise entry save ho gayi');
+}
+
+function saveBrick(){
+  const bricks = parseInt(document.getElementById('m_bricks').value, 10);
+  if(!(bricks > 0)){ toast('Sahi brick count bharo (1 se zyada)'); return; }
+
+  const date = document.getElementById('m_date').value || todayStr();
+  const note = (document.getElementById('m_note').value || '').trim();
+
+  const c = getContact(modalData.contactId);
+  if(!c){ toast('Contact nahi mila'); return; }
+
+  state.entries.push({
+    id: uid(),
+    contactId: c.id,
+    category: c.category,
+    type: 'brick',
+    amount: 0,
+    bricks: bricks,
+    ratePerBrick: currentRate(c.category),
+    date: date,
+    note: note,
+    createdAt: Date.now()
+  });
+  save();
+  closeModal();
+  render();
+  toast('✅ Brick entry save ho gayi');
+}
+
+function saveEditEntry(){
+  const e = getEntry(modalData.entryId);
+  if(!e) return;
+
+  const date = document.getElementById('m_date').value || e.date;
+  const note = (document.getElementById('m_note').value || '').trim();
+
+  if(e.type === 'paise'){
+    const amount = parseFloat(document.getElementById('m_amount').value);
+    if(!(amount > 0)){ toast('Sahi amount bharo'); return; }
+    e.amount = Math.round(amount * 100) / 100;
+  } else {
+    const bricks = parseInt(document.getElementById('m_bricks').value, 10);
+    if(!(bricks > 0)){ toast('Sahi brick count bharo'); return; }
+    e.bricks = bricks;
+  }
+  e.date = date;
+  e.note = note;
+
+  save();
+  closeModal();
+  render();
+  toast('✅ Entry badal gayi');
+}
+
+function savePin(){
+  const p1 = (document.getElementById('m_pin').value || '').trim();
+  const p2 = (document.getElementById('m_pin2').value || '').trim();
+  if(!p1 || p1.length < 4 || p1.length > 6){ toast('4-6 digit PIN daalo'); return; }
+  if(!/^\d+$/.test(p1)){ toast('Sirf numbers daalo'); return; }
+  if(p1 !== p2){ toast('Dono PIN same nahi hain'); return; }
+
+  state.settings.pin = p1;
+  save();
+  closeModal();
+  render();
+  toast('✅ PIN set ho gaya');
+}
+
+/* ============================================================
+   ACTIONS
+   ============================================================ */
+function deleteEntry(id){
+  const e = getEntry(id);
+  if(!e) return;
+  const c = getContact(e.contactId);
+  const msg = 'Pakka delete karna hai?\n\n' +
+    (c ? c.name : '') + '\n' +
+    (e.type === 'paise' ? fmtMoney(e.amount) : fmtNum(e.bricks) + ' brick') +
+    ' · ' + fmtDate(e.date);
+  if(!confirm(msg)) return;
+
+  state.entries = state.entries.filter(x => x.id !== id);
+  save();
+  render();
+  toast('🗑️ Entry delete ho gayi');
+}
+
+function deleteContact(contactId){
+  const c = getContact(contactId);
+  if(!c) return;
+  const count = state.entries.filter(e => e.contactId === contactId).length;
+  const msg = 'Pakka delete karna hai?\n\n' + c.name + '\n' + count + ' entries bhi delete ho jayengi.';
+  if(!confirm(msg)) return;
+
+  state.contacts = state.contacts.filter(x => x.id !== contactId);
+  state.entries = state.entries.filter(e => e.contactId !== contactId);
+  save();
+  go('home');
+  toast('🗑️ Contact delete ho gaya');
+}
+
+function saveRates(){
+  const nq = parseFloat(document.getElementById('r_n_qty').value);
+  const na = parseFloat(document.getElementById('r_n_amt').value);
+  const lq = parseFloat(document.getElementById('r_l_qty').value);
+  const la = parseFloat(document.getElementById('r_l_amt').value);
+
+  if(!(nq > 0) || !(na > 0)){ toast('Nikalne wala rate sahi bharo'); return; }
+  if(!(lq > 0) || !(la > 0)){ toast('Lane wala rate sahi bharo'); return; }
+
+  state.rates.nikalne = { qty: nq, amount: na };
+  state.rates.lane = { qty: lq, amount: la };
+
+  save();
+  render();
+  toast('✅ Rate save ho gaya');
+}
+
+function saveBhattiName(){
+  const name = (document.getElementById('setBhattiName').value || '').trim();
+  if(!name){ toast('Bhatti ka naam likho'); return; }
+  state.bhattiName = name;
+  save();
+  render();
+  toast('✅ Naam save ho gaya');
+}
+
+function backupDownload(){
+  const data = JSON.stringify(state, null, 2);
+  const blob = new Blob([data], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'bhatti-backup-' + todayStr() + '.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  toast('⬇️ Backup download ho gaya');
+}
+
+function restoreFromFile(file){
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    try{
+      const d = JSON.parse(ev.target.result);
+      if(!d || typeof d !== 'object' || !Array.isArray(d.contacts) || !Array.isArray(d.entries)){
+        alert('Ye sahi backup file nahi hai');
+        return;
+      }
+      if(!confirm('Restore karne se purana data badal jayega. Aage badhein?')) return;
+      state = d;
+      normalize();
+      save();
+      go('home');
+      toast('✅ Backup restore ho gaya');
+    }catch(err){
+      alert('File padhne mein dikkat: ' + err.message);
+    }
+  };
+  reader.readAsText(file);
+}
+
+function clearAll(){
+  if(!confirm('Sab data delete ho jayega. Pakka?')) return;
+  if(!confirm('Aakhri baar puchh raha hoon — sab kuch delete kar dein?')) return;
+
+  state = {
+    bhattiName: state.bhattiName,
+    rates: { nikalne:{qty:1000,amount:1200}, lane:{qty:100,amount:45} },
+    contacts: [],
+    entries: [],
+    settings: { pin: '', darkMode: state.settings.darkMode }
+  };
+  save();
+  go('home');
+  toast('🗑️ Sab data delete ho gaya');
+}
+
+/* ---------- WHATSAPP / PRINT ---------- */
+function shareWhatsApp(contactId){
+  const c = getContact(contactId);
+  if(!c) return;
+  const r = calcContact(contactId);
+  let msg = '*🏭 ' + state.bhattiName + '*\n\n';
+  msg += '*Naam:* ' + c.name + '\n';
+  if(c.phone) msg += '*Phone:* ' + c.phone + '\n';
+  msg += '*Category:* ' + CATS[c.category].name + '\n\n';
+  msg += '*Kul Paise Diye:* ' + fmtMoney(r.totalPaise) + '\n';
+  msg += '*Kul Brick:* ' + fmtNum(r.totalBricks) + '\n';
+  msg += '*Kaam Ki Keemat:* ' + fmtMoney(r.kaamValue) + '\n\n';
+  if(r.baaki > 0.5){
+    msg += '💸 *Mujhe dene hain:* ' + fmtMoney(r.baaki);
+  } else if(r.baaki < -0.5){
+    const rate = currentRate(c.category);
+    const bricksBaaki = Math.round((-r.baaki) / rate);
+    msg += '💸 *Mujhe lene hain:* ' + fmtMoney(-r.baaki);
+    msg += '\n(' + fmtNum(bricksBaaki) + ' brick baaki)';
+  } else {
+    msg += '✅ *Hisab barabar hai*';
+  }
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+}
+
+function printContact(contactId){
+  const c = getContact(contactId);
+  if(!c) return;
+  const r = calcContact(contactId);
+  const items = historyWithBalance(r.entries);
+
+  let rowsHTML = '';
+  for(const it of items){
+    const e = it.entry;
+    const val = e.type === 'paise'
+      ? fmtMoney(e.amount)
+      : fmtNum(e.bricks) + ' brick × ₹' + Number(e.ratePerBrick).toFixed(2) + ' = ₹' + fmtNum(e.bricks * e.ratePerBrick);
+    const bal = Math.abs(it.balance) < 0.5 ? 'Barabar'
+      : (it.balance > 0 ? 'Dena ' + fmtMoney(it.balance) : 'Lena ' + fmtMoney(-it.balance));
+    rowsHTML += '<tr>' +
+      '<td>' + fmtDate(e.date) + '</td>' +
+      '<td>' + (e.type === 'paise' ? 'Paise' : 'Brick') + '</td>' +
+      '<td style="text-align:right">' + val + '</td>' +
+      '<td style="text-align:right">' + bal + '</td>' +
+      '<td>' + (e.note ? e.note.replace(/</g,'&lt;') : '') + '</td>' +
+    '</tr>';
+  }
+
+  let statusText = 'Hisab barabar';
+  if(r.baaki > 0.5) statusText = 'Mujhe dene hain: ' + fmtMoney(r.baaki);
+  else if(r.baaki < -0.5) statusText = 'Mujhe lene hain: ' + fmtMoney(-r.baaki);
+
+  const html = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>' + c.name + ' - Hisab</title>' +
+    '<style>' +
+    'body{font-family:Arial,sans-serif;padding:20px;color:#141A29;max-width:800px;margin:0 auto;background:#F8F0E5;}' +
+    'h1{font-size:20px;margin:0 0 4px;color:#082052;}' +
+    '.sub{color:#6C6860;font-size:13px;margin-bottom:16px;}' +
+    'table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px;background:#fff;}' +
+    'th,td{padding:8px;border-bottom:1px solid #E2D6C5;text-align:left;}' +
+    'th{background:#082052;color:#F8F0E5;font-weight:800;}' +
+    '.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0;}' +
+    '.stat{background:#EFE4D4;padding:10px;border-radius:8px;border:1px solid #E2D6C5;}' +
+    '.stat span{display:block;font-size:11px;color:#6C6860;text-transform:uppercase;font-weight:800;}' +
+    '.stat b{font-size:16px;display:block;margin-top:3px;color:#082052;}' +
+    '.status{padding:12px;border-radius:10px;text-align:center;font-weight:800;font-size:15px;margin-top:12px;}' +
+    '.status.g{background:#E6F4EC;color:#146C43;border:1px solid #B8DFC8;}' +
+    '.status.r{background:#FDECEC;color:#B91C1C;border:1px solid #F3C2C2;}' +
+    '.status.n{background:#EFE4D4;color:#555;border:1px solid #E2D6C5;}' +
+    '@media print{.no-print{display:none;}}' +
+    '</style></head><body>' +
+    '<h1>' + state.bhattiName.replace(/</g,'&lt;') + '</h1>' +
+    '<div class="sub">Hisab Report · ' + fmtDate(todayStr()) + '</div>' +
+    '<div style="font-size:16px;font-weight:800;">' + c.name.replace(/</g,'&lt;') + '</div>' +
+    (c.phone ? '<div class="sub">📞 ' + c.phone.replace(/</g,'&lt;') + '</div>' : '') +
+    '<div class="sub">' + CATS[c.category].name + '</div>' +
+    '<div class="stats">' +
+      '<div class="stat"><span>Kul Paise Diye</span><b>' + fmtMoney(r.totalPaise) + '</b></div>' +
+      '<div class="stat"><span>Kul Brick</span><b>' + fmtNum(r.totalBricks) + '</b></div>' +
+      '<div class="stat"><span>Kaam Ki Keemat</span><b>' + fmtMoney(r.kaamValue) + '</b></div>' +
+      '<div class="stat"><span>Baaki</span><b>' + (r.baaki >= 0 ? '+' : '-') + fmtMoney(Math.abs(r.baaki)) + '</b></div>' +
+    '</div>' +
+    '<div class="status ' + (r.baaki > 0.5 ? 'g' : r.baaki < -0.5 ? 'r' : 'n') + '">' + statusText + '</div>' +
+    '<table><thead><tr><th>Date</th><th>Type</th><th style="text-align:right">Entry Value</th><th style="text-align:right">Total Baaki</th><th>Note</th></tr></thead>' +
+    '<tbody>' + rowsHTML + '</tbody></table>' +
+    '<div class="no-print" style="margin-top:20px;text-align:center;">' +
+      '<button onclick="window.print()" style="padding:12px 24px;font-size:15px;font-weight:800;background:#082052;color:#F8F0E5;border:none;border-radius:10px;cursor:pointer;">🖨️ Print</button>' +
+    '</div>' +
+    '</body></html>';
+
+  const w = window.open('', '_blank');
+  if(!w){ toast('Popup block ho gaya — browser settings check karo'); return; }
+  w.document.write(html);
+  w.document.close();
+}
+
+/* ============================================================
+   EVENT DELEGATION — MAIN
+   ============================================================ */
+document.getElementById('main').addEventListener('click', function(ev){
+  const t = ev.target;
+
+  const cc = t.closest('[data-contact-id]');
+  if(cc){ go('detail', cc.dataset.contactId); return; }
+
+  const editBtn = t.closest('[data-edit-entry]');
+  if(editBtn){ openModal('edit-entry', { entryId: editBtn.dataset.editEntry }); return; }
+
+  const delBtn = t.closest('[data-del-entry]');
+  if(delBtn){ deleteEntry(delBtn.dataset.delEntry); return; }
+
+  const sc = t.closest('[data-settings-contact]');
+  if(sc){ openModal('edit-contact', { contactId: sc.dataset.settingsContact }); return; }
+
+  if(t.id === 'btnAddContact'){ openModal('add-contact'); return; }
+  if(t.id === 'btnBack'){ go('home'); return; }
+  if(t.id === 'btnAddPaise'){ openModal('add-paise', { contactId: currentParam }); return; }
+  if(t.id === 'btnAddBrick'){ openModal('add-brick', { contactId: currentParam }); return; }
+  if(t.id === 'btnEditContact'){ openModal('edit-contact', { contactId: currentParam }); return; }
+  if(t.id === 'btnDeleteContact'){ deleteContact(currentParam); return; }
+  if(t.id === 'btnShareWA'){ shareWhatsApp(currentParam); return; }
+  if(t.id === 'btnSharePrint'){ printContact(currentParam); return; }
+
+  if(t.id === 'btnClearDateFilter'){
+    detailDateFilter = '';
+    render();
+    return;
+  }
+
+  if(t.id === 'btnSettingsBack'){
+    if(prevView === 'detail' && prevParam) go('detail', prevParam);
+    else if(prevView === 'alldetails') go('alldetails');
+    else go('home');
+    return;
+  }
+  if(t.id === 'btnSaveRates'){ saveRates(); return; }
+  if(t.id === 'btnSaveBhattiName'){ saveBhattiName(); return; }
+  if(t.id === 'btnBackup'){ backupDownload(); return; }
+  if(t.id === 'btnRestore'){ document.getElementById('fileRestore').click(); return; }
+  if(t.id === 'btnClearAll'){ clearAll(); return; }
+  if(t.id === 'btnSetPin'){ openModal('set-pin'); return; }
+  if(t.id === 'btnRemovePin'){
+    if(!confirm('PIN hata dein?')) return;
+    state.settings.pin = '';
+    sessionStorage.removeItem('bhatti_unlocked');
+    save();
+    render();
+    toast('🔓 PIN hata diya');
+    return;
+  }
+});
+
+/* ============================================================
+   EVENT DELEGATION — MODAL
+   ============================================================ */
+document.getElementById('modal').addEventListener('click', function(ev){
+  const t = ev.target;
+  if(t.id === 'm_save_contact'){ saveContact(); return; }
+  if(t.id === 'm_save_edit_contact'){ saveEditContact(); return; }
+  if(t.id === 'm_save_paise'){ savePaise(); return; }
+  if(t.id === 'm_save_brick'){ saveBrick(); return; }
+  if(t.id === 'm_save_edit'){ saveEditEntry(); return; }
+  if(t.id === 'm_save_pin'){ savePin(); return; }
+});
+
+document.getElementById('main').addEventListener('input', function(ev){
+  const t = ev.target;
+  if(t.id === 'searchInput'){
+    searchQuery = t.value;
+    refreshContactsArea();
+    return;
+  }
+});
+
+function refreshContactsArea(){
+  const area = document.getElementById('contactsArea');
+  if(area){
+    area.innerHTML =
+      categorySectionHTML('lane', state.contacts) +
+      categorySectionHTML('nikalne', state.contacts);
+  }
+}
+
+document.getElementById('main').addEventListener('change', function(ev){
+  const t = ev.target;
+
+  if(t.id === 'catFilter'){
+    catFilter = t.value;
+    refreshContactsArea();
+    return;
+  }
+
+  if(t.id === 'detailDateFilter'){
+    detailDateFilter = t.value;
+    render();
+    return;
+  }
+
+  if(t.id === 'chkDark'){
+    state.settings.darkMode = t.checked;
+    save();
+    document.body.classList.toggle('dark', state.settings.darkMode);
+    return;
+  }
+
+  if(t.id === 'fileRestore'){
+    const f = t.files && t.files[0];
+    if(f) restoreFromFile(f);
+    t.value = '';
+    return;
+  }
+});
+
+document.getElementById('modal').addEventListener('input', function(ev){
+  const t = ev.target;
+  if(t.id === 'm_bricks' && modalMode === 'add-brick'){
+    const bricks = parseInt(t.value, 10) || 0;
+    const c = getContact(modalData.contactId);
+    if(c){
+      const rate = currentRate(c.category);
+      const hint = document.getElementById('m_brick_hint');
+      if(hint) hint.textContent = fmtNum(bricks) + ' brick × ₹' + rate.toFixed(2) + ' = ' + fmtMoney(bricks * rate);
+    }
+  }
+});
+
+document.getElementById('overlay').addEventListener('click', function(ev){
+  if(ev.target.id === 'overlay') closeModal();
+});
+
+/* ---------- BOTTOM NAV ---------- */
+document.getElementById('bottomNav').addEventListener('click', function(ev){
+  const btn = ev.target.closest('[data-bnav]');
+  if(!btn) return;
+  go(btn.dataset.bnav);
+});
+
+/* ---------- GEAR ---------- */
+document.getElementById('btnGear').addEventListener('click', function(){
+  if(currentView === 'settings'){
+    if(prevView === 'detail' && prevParam) go('detail', prevParam);
+    else if(prevView === 'alldetails') go('alldetails');
+    else go('home');
+  } else {
+    go('settings');
+  }
+});
+
+/* ---------- LOCK SCREEN ---------- */
+document.getElementById('lockBtn').addEventListener('click', tryUnlock);
+document.getElementById('lockPin').addEventListener('keydown', function(ev){
+  if(ev.key === 'Enter') tryUnlock();
+});
+
+function tryUnlock(){
+  const entered = (document.getElementById('lockPin').value || '').trim();
+  const errEl = document.getElementById('lockErr');
+  if(entered === state.settings.pin){
+    sessionStorage.setItem('bhatti_unlocked', '1');
+    document.getElementById('lockScreen').classList.remove('show');
+    errEl.textContent = '';
+    render();
+  } else {
+    errEl.textContent = 'Galat PIN — dobara try karo';
+    document.getElementById('lockPin').value = '';
+  }
+}
+
+function maybeShowLock(){
+  if(state.settings.pin && sessionStorage.getItem('bhatti_unlocked') !== '1'){
+    document.getElementById('lockTitle').textContent = state.bhattiName;
+    document.getElementById('lockScreen').classList.add('show');
+    return true;
+  }
+  return false;
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+load();
+document.body.classList.toggle('dark', !!state.settings.darkMode);
+if(!maybeShowLock()){
+  render();
+}
+</script>
+</body>
+</html>

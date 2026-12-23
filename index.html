@@ -2,9 +2,9 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#082052">
-<title>Bhatti Bricks</title>
+<title>Bhatti Bricks Expert</title>
 <style>
 :root{
   --navy:#082052;
@@ -20,8 +20,9 @@
   --gl:#E6F4EC;
   --red:#B91C1C;
   --redl:#FDECEC;
-  --blu:#082052;
   --card-sh:0 2px 12px rgba(8,32,82,.08);
+  --spring:cubic-bezier(0.34, 1.56, 0.64, 1);
+  --smooth:cubic-bezier(0.22, 1, 0.36, 1);
 }
 body.dark{
   --navy:#06183F;
@@ -37,17 +38,279 @@ body.dark{
   --gl:#122B20;
   --red:#F06565;
   --redl:#32161A;
-  --blu:#7AA7FF;
   --card-sh:0 2px 12px rgba(0,0,0,.4);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-html,body{margin:0;padding:0;}
+html,body{margin:0;padding:0;width:100%;overflow-x:hidden;}
 body{
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;
   background:var(--cream);color:var(--tx);font-size:16px;line-height:1.4;
-  -webkit-font-smoothing:antialiased;transition:background .2s,color .2s;
+  -webkit-font-smoothing:antialiased;transition:background .3s var(--smooth),color .3s var(--smooth);
 }
-.app{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:92px;position:relative;}
+.app{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:100px;position:relative;}
+
+/* ============================================================
+   FULL SCREEN LOGIN (3D Panda + Bamboo Scene)
+   ============================================================ */
+.login-screen{
+  position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;
+  z-index:500;overflow:hidden;
+  background:linear-gradient(180deg,#071638 0%,#0B234E 42%,#0E3552 70%,#071936 100%);
+  display:flex;flex-direction:column;
+  transition:opacity .8s var(--smooth), transform .8s var(--smooth);
+}
+.login-screen.hide{
+  opacity:0;pointer-events:none;
+  transform:scale(1.07) translateY(-20px);
+}
+
+.sky-stars{
+  position:absolute;inset:0;pointer-events:none;opacity:.6;
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 14%, #fff, transparent),
+    radial-gradient(1px 1px at 28% 8%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 65% 12%, #fff, transparent),
+    radial-gradient(1px 1px at 84% 18%, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 45% 22%, #cbe3ff, transparent),
+    radial-gradient(1px 1px at 92% 30%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 8% 32%, #cbe3ff, transparent);
+  animation:starTwinkle 4s ease-in-out infinite alternate;
+}
+@keyframes starTwinkle{
+  from{opacity:.45;}
+  to{opacity:.75;}
+}
+
+.hills-back{
+  position:absolute;left:0;right:0;bottom:0;height:240px;pointer-events:none;z-index:1;
+}
+
+/* Top Headline */
+.login-top{
+  position:relative;z-index:5;
+  padding:calc(16px + env(safe-area-inset-top)) 20px 4px;
+  text-align:center;
+  flex-shrink:0;
+}
+.login-brand-badge{
+  display:inline-block;
+  font-size:10.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;
+  color:#F8F0E5;opacity:.78;margin-bottom:4px;
+}
+.login-headline{
+  margin:0;font-size:30px;line-height:1.1;font-weight:800;color:#FFFFFF;
+  letter-spacing:-.3px;
+  display:flex;align-items:baseline;justify-content:center;gap:8px;flex-wrap:wrap;
+  text-shadow:0 3px 14px rgba(0,0,0,.35);
+  transition:transform .45s var(--spring);
+}
+.login-headline.pop{animation:headlinePop .5s var(--spring);}
+@keyframes headlinePop{
+  0%{transform:scale(.92);opacity:.6;}
+  60%{transform:scale(1.05);opacity:1;}
+  100%{transform:scale(1);opacity:1;}
+}
+.login-headline em{
+  font-family:Georgia,"Times New Roman",serif;
+  font-style:italic;font-weight:700;
+  color:#F4D58D;
+  transition:color .35s ease;
+}
+.login-headline em.teal{color:#7CE3C8;}
+
+/* Main 3D Scene (Full Bleed) */
+.scene-stage{
+  position:relative;z-index:3;flex:1;min-height:230px;
+  display:flex;align-items:flex-end;justify-content:center;
+  overflow:hidden;
+  background:radial-gradient(ellipse 75% 70% at 50% 62%, #DCEFD7 0%, #C3DFC0 45%, #8FB892 78%, transparent 100%);
+  margin-top:10px;
+  border-radius:36px 36px 0 0;
+  box-shadow:0 -8px 30px rgba(0,0,0,.28);
+  transition:background .6s var(--smooth);
+}
+.bamboo-col{position:absolute;top:0;bottom:0;pointer-events:none;}
+.bamboo-left{left:0;width:86px;}
+.bamboo-right{right:0;width:86px;}
+
+/* 3D Panda Container */
+.panda-wrap{
+  position:relative;z-index:4;
+  width:min(330px, 82vw);
+  max-height:100%;
+  display:flex;align-items:flex-end;justify-content:center;
+  animation:pandaBreath 4.2s ease-in-out infinite;
+  transform-origin:bottom center;
+  transition:transform .65s var(--spring);
+}
+@keyframes pandaBreath{
+  0%,100%{transform:translateY(0) scale(1);}
+  50%{transform:translateY(-5px) scale(1.012);}
+}
+.panda-wrap.state-cover{
+  animation:none;
+  transform:translateY(6px) scale(1.015);
+}
+.panda-wrap.state-peek{
+  animation:none;
+  transform:rotate(-3deg) translateY(2px) scale(1.02);
+}
+.panda-wrap.state-laugh{
+  animation:laughJump .8s var(--spring) infinite alternate;
+  transform:rotate(0deg) scale(1.03);
+}
+@keyframes laughJump{
+  0%{transform:translateY(0) scale(1.01, .99);}
+  100%{transform:translateY(-12px) scale(.98, 1.05);}
+}
+
+.panda-svg{
+  width:100%;height:auto;display:block;
+  filter:drop-shadow(0 14px 18px rgba(8,32,82,.25));
+}
+
+/* Animated SVG parts */
+.g-eyes-open, .g-eyes-happy, .g-mouth-normal, .g-mouth-laugh,
+.g-peek-eye, .g-paw-left, .g-paw-right {
+  transition: transform .65s var(--spring), opacity .38s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.g-eyes-open{opacity:1;transform:scale(1);}
+.g-eyes-happy{opacity:0;transform:scale(.35);}
+.g-mouth-normal{opacity:1;transform:scale(1);}
+.g-mouth-laugh{opacity:0;transform:scale(.3);}
+.g-peek-eye{opacity:0;transform:scale(.3);}
+.g-paw-left{transform:translate(0,0) rotate(0deg);}
+.g-paw-right{transform:translate(0,0) rotate(0deg);}
+
+/* STATE 2: Aankhein Band (Cover Eyes - Left Paw on Left Eye, Right Paw on Right Eye) */
+.panda-wrap.state-cover .g-eyes-open{opacity:0;transform:scale(.25);}
+.panda-wrap.state-cover .g-eyes-happy{opacity:0;}
+.panda-wrap.state-cover .g-mouth-normal{opacity:0;transform:scale(.5);}
+.panda-wrap.state-cover .g-paw-left{transform:translate(28px,-118px) rotate(12deg) scale(1.04);}
+.panda-wrap.state-cover .g-paw-right{transform:translate(-28px,-118px) rotate(-12deg) scale(1.04);}
+
+/* STATE 3: Chupke se Jhaanka (Peek - Left Paw covers Left Eye, Right Paw drops so Right Eye peeks) */
+.panda-wrap.state-peek .g-eyes-open{opacity:0;}
+.panda-wrap.state-peek .g-peek-eye{opacity:1;transform:scale(1.05);}
+.panda-wrap.state-peek .g-paw-left{transform:translate(28px,-118px) rotate(12deg) scale(1.04);}
+.panda-wrap.state-peek .g-paw-right{transform:translate(-8px,-44px) rotate(-16deg) scale(1);}
+.panda-wrap.state-peek .g-mouth-normal{opacity:1;transform:scale(1.08);}
+
+/* STATE 4: Hansi aa gayi (Laugh) */
+.panda-wrap.state-laugh .g-eyes-open{opacity:0;transform:scale(.2);}
+.panda-wrap.state-laugh .g-eyes-happy{opacity:1;transform:scale(1.08);}
+.panda-wrap.state-laugh .g-peek-eye{opacity:0;}
+.panda-wrap.state-laugh .g-mouth-normal{opacity:0;transform:scale(.25);}
+.panda-wrap.state-laugh .g-mouth-laugh{opacity:1;transform:scale(1.06);}
+.panda-wrap.state-laugh .g-paw-left{transform:translate(-8px,12px) rotate(-12deg);}
+.panda-wrap.state-laugh .g-paw-right{transform:translate(8px,12px) rotate(12deg);}
+
+/* Bottom Login Sheet */
+.login-sheet{
+  position:relative;z-index:8;
+  background:#FFFFFF;
+  border-radius:32px 32px 0 0;
+  margin-top:-24px;
+  padding:20px 22px calc(18px + env(safe-area-inset-bottom));
+  box-shadow:0 -10px 34px rgba(4,16,44,.45);
+  flex-shrink:0;
+  transition:transform .35s var(--spring);
+}
+.login-sheet.shake{animation:shakeErr .42s cubic-bezier(.36,.07,.19,.97);}
+@keyframes shakeErr{
+  10%,90%{transform:translateX(-2px);}
+  20%,80%{transform:translateX(5px);}
+  30%,50%,70%{transform:translateX(-8px);}
+  40%,60%{transform:translateX(8px);}
+}
+.login-title{
+  margin:0 0 2px;font-size:23px;font-weight:800;color:#141A29;letter-spacing:-.3px;
+}
+.login-sub{
+  font-size:13px;color:#6C6860;font-weight:700;margin-bottom:12px;min-height:18px;
+  transition:color .25s ease;
+}
+.field-box{
+  background:#F4F1E8;border:2px solid transparent;border-radius:15px;
+  padding:10px 15px;margin-bottom:12px;
+  transition:border-color .3s var(--smooth), background .3s var(--smooth),
+             box-shadow .3s var(--smooth), transform .3s var(--spring);
+}
+.field-box:focus-within{
+  border-color:#146C43;background:#FFFFFF;
+  box-shadow:0 0 0 4px rgba(20,108,67,.14);
+}
+.field-box.pulse-anim{
+  animation:fieldPulse .42s var(--spring);
+}
+@keyframes fieldPulse{
+  0%{transform:scale(1);}
+  45%{transform:scale(1.022);box-shadow:0 0 0 5px rgba(20,108,67,.18);}
+  100%{transform:scale(1);}
+}
+.field-head-row{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:3px;
+}
+.field-box .flabel{
+  display:block;font-size:10.5px;font-weight:800;color:#7D7468;
+  text-transform:uppercase;letter-spacing:.5px;
+}
+/* Show / Hide Password Link above password field */
+.pass-toggle-link{
+  background:#EFE9DC;
+  border:1px solid #DDD4C3;
+  color:#082052;
+  font-size:11.5px;
+  font-weight:800;
+  padding:3px 10px;
+  border-radius:999px;
+  cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;
+  font-family:inherit;
+  transition:background .25s ease, transform .3s var(--spring),
+             color .25s ease, border-color .25s ease;
+}
+.pass-toggle-link:active{
+  transform:scale(.92);
+}
+.pass-toggle-link.showing{
+  background:#146C43;color:#fff;border-color:#146C43;
+  transform:scale(1.06);
+}
+.tg-ico{
+  display:inline-block;
+  transition:transform .45s var(--spring);
+}
+.pass-toggle-link.showing .tg-ico{
+  transform:rotate(180deg) scale(1.15);
+}
+.field-box input{
+  width:100%;border:none;background:transparent;outline:none;
+  font-size:16.5px;font-weight:800;color:#141A29;padding:2px 0;font-family:inherit;
+  letter-spacing:.2px;
+}
+.login-btn{
+  width:100%;padding:15px;border-radius:16px;border:none;
+  background:#2F6F4E;color:#fff;font-size:17px;font-weight:800;
+  cursor:pointer;margin-top:4px;font-family:inherit;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:background .25s ease, transform .25s var(--spring),
+             box-shadow .25s ease;
+}
+.login-btn:active{transform:scale(.96);}
+.login-btn.success{
+  background:#1E8E4E;
+  box-shadow:0 8px 22px rgba(30,142,78,.38);
+  transform:scale(1.02);
+}
+.login-err{
+  margin-top:8px;text-align:center;font-size:13px;font-weight:800;
+  color:#B91C1C;min-height:18px;
+  transition:opacity .2s ease;
+}
 
 /* ---------- TOP BAR ---------- */
 .topbar{
@@ -60,18 +323,41 @@ body{
 }
 .topbar .brand-wrap{flex:1;min-width:0;}
 .topbar .brand{font-size:10.5px;opacity:.78;font-weight:700;letter-spacing:.7px;text-transform:uppercase;}
-.topbar h1{margin:0;font-size:18px;font-weight:800;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#F8F0E5;}
+.topbar h1{
+  margin:0;font-size:18px;font-weight:800;letter-spacing:.2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#F8F0E5;
+  transition:transform .3s var(--spring);
+}
 .gear-btn{
   background:rgba(248,240,229,.14);border:1px solid rgba(248,240,229,.2);
   color:#F8F0E5;width:42px;height:42px;border-radius:12px;font-size:19px;
   cursor:pointer;flex-shrink:0;line-height:1;
+  transition:transform .3s var(--spring), background .2s ease;
 }
-.gear-btn:active{background:rgba(248,240,229,.28);}
+.gear-btn:active{background:rgba(248,240,229,.28);transform:rotate(35deg) scale(.94);}
+
+/* ---------- PAGE ENTRANCE ANIMATIONS ---------- */
+@keyframes viewFadeSlide{
+  0%{opacity:0;transform:translateY(14px) scale(.985);}
+  100%{opacity:1;transform:translateY(0) scale(1);}
+}
+#main.animate-view > *{
+  animation:viewFadeSlide .42s var(--smooth) both;
+}
+#main.animate-view > *:nth-child(1){animation-delay:.02s;}
+#main.animate-view > *:nth-child(2){animation-delay:.06s;}
+#main.animate-view > *:nth-child(3){animation-delay:.10s;}
+#main.animate-view > *:nth-child(4){animation-delay:.14s;}
+#main.animate-view > *:nth-child(5){animation-delay:.18s;}
+#main.animate-view > *:nth-child(6){animation-delay:.22s;}
+#main.animate-view > *:nth-child(7){animation-delay:.26s;}
+#main.animate-view > *:nth-child(8){animation-delay:.30s;}
 
 /* ---------- CARDS ---------- */
 .card{
   background:var(--w);border-radius:16px;padding:16px;margin:12px;
   box-shadow:var(--card-sh);border:1px solid var(--ln);
+  transition:transform .35s var(--spring), box-shadow .3s ease, background .3s ease;
 }
 .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;}
 .card-title{font-size:15px;font-weight:800;color:var(--navy);}
@@ -80,12 +366,14 @@ body.dark .card-title{color:#CBD8F6;}
 .small{font-size:12.5px;}
 .divider{height:1px;background:var(--ln);margin:12px 0;}
 
-/* ---------- SUMMARY (home) ---------- */
+/* ---------- SUMMARY ---------- */
 .summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
 .sum-item{
   border-radius:13px;padding:13px 14px;border:1px solid var(--ln);
   background:var(--cream2);
+  transition:transform .3s var(--spring), background .25s ease;
 }
+.sum-item:active{transform:scale(.97);}
 .sum-item span{display:block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--mu);margin-bottom:4px;}
 .sum-item b{font-size:19px;font-weight:800;display:block;}
 .sum-item.green b{color:var(--g);}
@@ -97,12 +385,15 @@ body.dark .sum-item.blue b{color:#8FB2FF;}
 .recent-item{
   display:flex;align-items:center;gap:11px;
   padding:11px 0;border-bottom:1px dashed var(--ln);
+  transition:transform .25s var(--spring);
 }
 .recent-item:last-child{border-bottom:none;}
 .recent-icon{
   width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;
   font-size:17px;flex-shrink:0;
+  transition:transform .3s var(--spring);
 }
+.recent-item:active .recent-icon{transform:scale(1.12) rotate(-6deg);}
 .recent-icon.p{background:var(--gl);}
 .recent-icon.b{background:var(--cream2);}
 .recent-main{flex:1;min-width:0;}
@@ -129,22 +420,30 @@ body.dark .cat-header .count{color:#CBD8F6;}
 .contact-card{
   background:var(--w);border:1px solid var(--ln);border-radius:14px;
   padding:13px 14px;margin:8px 12px;box-shadow:0 2px 6px rgba(8,32,82,.05);
-  cursor:pointer;transition:transform .06s ease, box-shadow .1s;
+  cursor:pointer;
+  transition:transform .28s var(--spring), box-shadow .25s ease, border-color .25s ease;
   display:flex;align-items:center;gap:12px;
 }
-.contact-card:active{transform:scale(.99);}
+.contact-card:active{
+  transform:scale(.965);
+  box-shadow:0 1px 3px rgba(8,32,82,.12);
+}
 .cc-avatar{
   width:42px;height:42px;border-radius:12px;background:var(--navy);
   display:flex;align-items:center;justify-content:center;
   font-size:18px;font-weight:800;color:#F8F0E5;flex-shrink:0;
+  transition:transform .3s var(--spring);
 }
+.contact-card:active .cc-avatar{transform:scale(1.08) rotate(-4deg);}
 .cc-body{flex:1;min-width:0;}
 .cc-name{font-size:15.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .cc-phone{font-size:12px;color:var(--mu);font-weight:700;margin-top:1px;}
 .cc-badge{
   font-size:12px;font-weight:800;padding:5px 10px;border-radius:9px;
   white-space:nowrap;flex-shrink:0;
+  transition:transform .3s var(--spring);
 }
+.contact-card:active .cc-badge{transform:scale(1.05);}
 .cc-badge.g{background:var(--gl);color:var(--g);}
 .cc-badge.r{background:var(--redl);color:var(--red);}
 .cc-badge.n{background:var(--cream2);color:var(--mu);}
@@ -154,6 +453,7 @@ body.dark .cat-header .count{color:#CBD8F6;}
   background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 100%);
   color:#F8F0E5;border-radius:18px;padding:18px;margin:12px;
   box-shadow:0 4px 20px rgba(8,32,82,.28);
+  transition:transform .35s var(--spring);
 }
 .bc-name{font-size:21px;font-weight:800;letter-spacing:.2px;}
 .bc-phone{font-size:13px;opacity:.85;font-weight:700;margin-top:2px;}
@@ -166,29 +466,33 @@ body.dark .cat-header .count{color:#CBD8F6;}
 .bc-stat{
   background:rgba(248,240,229,.12);border-radius:10px;padding:9px 11px;
   border:1px solid rgba(248,240,229,.12);
+  transition:transform .3s var(--spring);
 }
+.bc-stat:active{transform:scale(.97);}
 .bc-stat span{display:block;font-size:10px;opacity:.82;font-weight:800;text-transform:uppercase;letter-spacing:.3px;}
 .bc-stat b{font-size:16px;font-weight:800;display:block;margin-top:2px;}
 .bc-status{
   margin-top:14px;padding:14px;border-radius:12px;
   font-weight:800;font-size:16px;text-align:center;
   background:#F8F0E5;
+  transition:transform .35s var(--spring);
 }
+.bc-status:active{transform:scale(.98);}
 .bc-status.g{color:var(--g);}
 .bc-status.r{color:var(--red);}
 .bc-status.n{color:#555;}
 .bc-status small{display:block;font-size:12.5px;font-weight:700;margin-top:4px;opacity:.85;}
 
-/* ---------- BIG ACTION BUTTONS ---------- */
+/* ---------- ACTION BUTTONS ---------- */
 .action-row{display:flex;gap:10px;margin:12px;}
-
 .btn{
   display:block;width:100%;padding:14px;border-radius:14px;border:none;
   background:var(--navy);color:#F8F0E5;font-size:16px;font-weight:800;
-  cursor:pointer;font-family:inherit;transition:transform .06s,background .15s;
+  cursor:pointer;font-family:inherit;
+  transition:transform .24s var(--spring), background .2s ease, box-shadow .2s ease;
 }
-.btn:active{background:var(--navy2);transform:scale(.985);}
-.btn.big{padding:17px;font-size:17px;}
+.btn:active{background:var(--navy2);transform:scale(.95);}
+.btn.big{padding:16px;font-size:17px;}
 .btn.green{background:var(--g);color:#fff;}
 .btn.green:active{background:#0F5232;}
 .btn.blue{background:var(--blue);color:#fff;}
@@ -220,8 +524,9 @@ body.dark .entry-tag.b{background:#1A2C52;color:#9BB8FF;}
 .icon-btn{
   background:var(--cream2);border:1px solid var(--ln);border-radius:10px;
   width:40px;height:38px;font-size:15px;cursor:pointer;line-height:1;
+  transition:transform .25s var(--spring), background .2s ease;
 }
-.icon-btn:active{background:#E3D5C0;}
+.icon-btn:active{background:#E3D5C0;transform:scale(.9);}
 
 /* ---------- FORMS ---------- */
 label{
@@ -234,10 +539,11 @@ input,select,textarea{
   font-size:17px;font-weight:700;color:var(--tx);
   font-family:inherit;outline:none;
   -webkit-appearance:none;appearance:none;
+  transition:border-color .25s ease, background .25s ease, box-shadow .25s ease;
 }
 textarea{resize:none;min-height:64px;}
 input::placeholder,textarea::placeholder{color:#A89F92;font-weight:600;}
-input:focus,textarea:focus{border-color:var(--navy);background:var(--w);}
+input:focus,textarea:focus{border-color:var(--navy);background:var(--w);box-shadow:0 0 0 3px rgba(8,32,82,.1);}
 body.dark input,body.dark textarea,body.dark select{background:#0E182C;border-color:var(--ln);color:var(--tx);}
 body.dark input:focus,body.dark textarea:focus{border-color:#8FB2FF;background:#14223D;}
 
@@ -247,7 +553,9 @@ body.dark input:focus,body.dark textarea:focus{border-color:#8FB2FF;background:#
   width:auto;min-width:112px;padding:12px 6px;font-size:13px;font-weight:800;
   background:var(--w);border:2px solid var(--ln);border-radius:12px;
   color:var(--tx);flex-shrink:0;
+  transition:transform .25s var(--spring);
 }
+.cat-select:active{transform:scale(.96);}
 .search-row .search-wrap{flex:1;margin:0;position:relative;}
 .search-row .search-wrap input{padding-left:38px;background:var(--w);}
 .search-row .search-wrap::before{
@@ -262,9 +570,10 @@ body.dark input:focus,body.dark textarea:focus{border-color:#8FB2FF;background:#
   border-radius:14px;border:2px dashed var(--navy);
   background:transparent;color:var(--navy);
   font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;
+  transition:transform .28s var(--spring), background .2s ease;
 }
 body.dark .add-btn{color:#8FB2FF;border-color:#8FB2FF;}
-.add-btn:active{background:var(--cream2);}
+.add-btn:active{background:var(--cream2);transform:scale(.96);}
 
 /* ---------- EMPTY ---------- */
 .empty{text-align:center;color:var(--mu);padding:24px 10px;font-size:14px;font-weight:600;}
@@ -295,29 +604,41 @@ body.dark .rate-name{color:#CBD8F6;}
 .switch input{opacity:0;width:0;height:0;position:absolute;}
 .switch .slider{
   position:absolute;inset:0;background:#ccc;border-radius:999px;
-  transition:.2s;cursor:pointer;
+  transition:.3s var(--smooth);cursor:pointer;
 }
 .switch .slider::before{
   content:'';position:absolute;left:3px;top:3px;
   width:22px;height:22px;background:#fff;border-radius:50%;
-  transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3);
+  transition:.3s var(--spring);box-shadow:0 1px 3px rgba(0,0,0,.3);
 }
 .switch input:checked + .slider{background:var(--navy);}
 .switch input:checked + .slider::before{transform:translateX(22px);}
 
-/* ---------- OVERLAY / MODAL ---------- */
+/* ---------- OVERLAY / MODAL (Apple Bottom Sheet) ---------- */
 .overlay{
-  position:fixed;inset:0;background:rgba(8,20,45,.65);
-  display:none;align-items:flex-end;justify-content:center;z-index:100;
-  backdrop-filter:blur(3px);
+  position:fixed;inset:0;background:rgba(8,20,45,0);
+  display:flex;align-items:flex-end;justify-content:center;z-index:100;
+  backdrop-filter:blur(0px);
+  pointer-events:none;
+  transition:background .35s var(--smooth), backdrop-filter .35s var(--smooth);
 }
-.overlay.show{display:flex;}
+.overlay.show{
+  background:rgba(8,20,45,.65);
+  backdrop-filter:blur(4px);
+  pointer-events:auto;
+}
 .modal{
   background:var(--w);width:100%;max-width:480px;
-  border-radius:22px 22px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));
-  max-height:94vh;overflow-y:auto;animation:up .22s ease;
+  border-radius:24px 24px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));
+  max-height:94vh;overflow-y:auto;
+  transform:translateY(105%) scale(.96);
+  opacity:.6;
+  transition:transform .45s var(--spring), opacity .3s ease;
 }
-@keyframes up{from{transform:translateY(50px);opacity:.5;}to{transform:translateY(0);opacity:1;}}
+.overlay.show .modal{
+  transform:translateY(0) scale(1);
+  opacity:1;
+}
 .modal h3{margin:0 0 4px;font-size:18px;color:var(--navy);font-weight:800;}
 body.dark .modal h3{color:#CBD8F6;}
 .modal .mhint{
@@ -328,13 +649,13 @@ body.dark .modal h3{color:#CBD8F6;}
 .modal .row{display:flex;gap:10px;margin-top:18px;}
 .modal .row .btn{margin-top:0;flex:1;}
 
-/* ---------- LOCK SCREEN ---------- */
+/* ---------- LOCK SCREEN (PIN) ---------- */
 .lockscreen{
   position:fixed;inset:0;z-index:300;
   background:linear-gradient(160deg,var(--navy) 0%,var(--blue) 100%);
   display:none;align-items:center;justify-content:center;padding:24px;
 }
-.lockscreen.show{display:flex;}
+.lockscreen.show{display:flex;animation:viewFadeSlide .35s var(--smooth);}
 .lock-box{
   background:#fff;border-radius:22px;padding:28px 22px;max-width:360px;width:100%;
   text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35);
@@ -347,27 +668,32 @@ body.dark .modal h3{color:#CBD8F6;}
 
 /* ---------- TOAST ---------- */
 #toast{
-  position:fixed;left:50%;bottom:100px;transform:translate(-50%,20px);
+  position:fixed;left:50%;bottom:104px;
+  transform:translate(-50%,26px) scale(.92);
   background:var(--navy);color:#F8F0E5;padding:12px 20px;border-radius:999px;
   font-size:14px;font-weight:800;opacity:0;pointer-events:none;
-  transition:opacity .2s,transform .2s;z-index:400;max-width:90%;
-  text-align:center;box-shadow:0 4px 16px rgba(8,32,82,.45);
+  transition:opacity .25s ease, transform .4s var(--spring);z-index:600;max-width:90%;
+  text-align:center;box-shadow:0 6px 20px rgba(8,32,82,.45);
 }
-#toast.show{opacity:1;transform:translate(-50%,0);}
+#toast.show{opacity:1;transform:translate(-50%,0) scale(1);}
 
 /* ---------- SETTINGS ITEMS ---------- */
 .set-item{
   display:flex;align-items:center;justify-content:space-between;
   padding:13px 0;border-bottom:1px dashed var(--ln);cursor:pointer;
+  transition:transform .25s var(--spring);
 }
+.set-item:active{transform:translateX(4px) scale(.99);}
 .set-item:last-child{border-bottom:none;}
 .set-item .lbl{font-size:15px;font-weight:700;}
-.set-item .arrow{color:var(--mu);font-size:18px;}
+.set-item .arrow{color:var(--mu);font-size:18px;transition:transform .25s var(--spring);}
+.set-item:active .arrow{transform:translateX(4px);}
 
 /* ---------- DAY CARD (All Details) ---------- */
 .day-card{
   border:1px solid var(--ln);border-radius:14px;padding:14px;margin-top:12px;
   background:var(--cream2);
+  transition:transform .3s var(--spring);
 }
 .day-head{
   display:flex;justify-content:space-between;align-items:center;
@@ -396,21 +722,245 @@ body.dark .day-head{color:#CBD8F6;}
   padding:12px 10px;border-radius:12px;border:2px solid var(--ln);
   background:var(--cream2);color:var(--navy);font-weight:800;font-size:14.5px;
   cursor:pointer;font-family:inherit;
+  transition:transform .28s var(--spring), background .25s ease, color .25s ease, border-color .25s ease;
 }
 body.dark .bnav-btn{color:#CBD8F6;}
+.bnav-btn:active{transform:scale(.95);}
 .bnav-btn.active{
   background:var(--navy);color:#F8F0E5;border-color:var(--navy);
+  transform:translateY(-2px);
+  box-shadow:0 4px 12px rgba(8,32,82,.25);
 }
-.bnav-btn .ico{font-size:17px;line-height:1;}
+.bnav-btn .ico{font-size:17px;line-height:1;transition:transform .3s var(--spring);}
+.bnav-btn.active .ico{transform:scale(1.18);}
+
+@media (max-height:680px){
+  .login-headline{font-size:25px;}
+  .scene-stage{min-height:190px;}
+  .login-sheet{padding-top:16px;padding-bottom:14px;}
+  .login-title{font-size:20px;}
+  .field-box{padding:8px 14px;margin-bottom:9px;}
+  .login-btn{padding:13px;}
+}
 </style>
 </head>
 <body>
 
+<!-- ============================================================
+     FULL SCREEN LOGIN SCREEN (3D Panda + Bamboo Scene)
+     ============================================================ -->
+<div class="login-screen" id="loginScreen">
+  <div class="sky-stars"></div>
+
+  <!-- Wavy Night Hills Background -->
+  <svg class="hills-back" viewBox="0 0 480 240" preserveAspectRatio="none">
+    <path d="M0 120 Q90 70 190 115 T380 95 T480 130 L480 240 L0 240 Z" fill="#0B2748" opacity=".85"/>
+    <path d="M0 155 Q120 105 240 150 T480 140 L480 240 L0 240 Z" fill="#081D3A" opacity=".95"/>
+    <path d="M0 190 Q140 150 290 188 T480 178 L480 240 L0 240 Z" fill="#05142B"/>
+  </svg>
+
+  <!-- Dynamic Headline -->
+  <div class="login-top">
+    <div class="login-brand-badge">BHATTI BRICKS EXPERT</div>
+    <h1 class="login-headline" id="loginHeadline">
+      <span id="hlFirst">Panda</span> <em id="hlSecond">login</em>
+    </h1>
+  </div>
+
+  <!-- Full-Width 3D Bamboo & Panda Stage -->
+  <div class="scene-stage">
+    <!-- 3D Gradient Bamboo Left -->
+    <svg class="bamboo-col bamboo-left" viewBox="0 0 90 300" preserveAspectRatio="xMinYMin slice">
+      <defs>
+        <linearGradient id="bambooL" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#3E6B3E"/>
+          <stop offset="35%" stop-color="#9AD089"/>
+          <stop offset="70%" stop-color="#5E965A"/>
+          <stop offset="100%" stop-color="#2C4F2C"/>
+        </linearGradient>
+      </defs>
+      <rect x="12" y="-10" width="22" height="320" rx="8" fill="url(#bambooL)"/>
+      <rect x="10" y="70" width="26" height="6" rx="3" fill="#284828"/>
+      <rect x="10" y="165" width="26" height="6" rx="3" fill="#284828"/>
+      <rect x="42" y="-20" width="16" height="320" rx="6" fill="url(#bambooL)" opacity=".85"/>
+      <path d="M34 68 Q62 52 78 60 Q58 74 34 68 Z" fill="#4F844B"/>
+      <path d="M34 166 Q60 152 74 162 Q54 176 34 166 Z" fill="#629B5C"/>
+      <path d="M10 112 Q-12 96 -22 106 Q-6 120 10 112 Z" fill="#4F844B"/>
+    </svg>
+
+    <!-- 3D Gradient Bamboo Right -->
+    <svg class="bamboo-col bamboo-right" viewBox="0 0 90 300" preserveAspectRatio="xMaxYMin slice">
+      <rect x="56" y="-10" width="22" height="320" rx="8" fill="url(#bambooL)"/>
+      <rect x="54" y="80" width="26" height="6" rx="3" fill="#284828"/>
+      <rect x="54" y="175" width="26" height="6" rx="3" fill="#284828"/>
+      <rect x="32" y="-20" width="15" height="320" rx="6" fill="url(#bambooL)" opacity=".85"/>
+      <path d="M56 78 Q28 62 12 70 Q32 84 56 78 Z" fill="#4F844B"/>
+      <path d="M56 176 Q30 162 16 172 Q36 186 56 176 Z" fill="#629B5C"/>
+      <path d="M80 122 Q102 106 112 116 Q96 130 80 122 Z" fill="#4F844B"/>
+    </svg>
+
+    <!-- 3D Plush Panda Mascot (Fixed Paws Positioning) -->
+    <div class="panda-wrap" id="pandaWrap">
+      <svg class="panda-svg" viewBox="0 0 360 310" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="head3D" cx="42%" cy="35%" r="68%">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="68%" stop-color="#F5F7FA"/>
+            <stop offset="92%" stop-color="#D4DCE6"/>
+            <stop offset="100%" stop-color="#BAC5D3"/>
+          </radialGradient>
+          <radialGradient id="ear3D" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#4A4A4A"/>
+            <stop offset="55%" stop-color="#232323"/>
+            <stop offset="100%" stop-color="#0D0D0D"/>
+          </radialGradient>
+          <radialGradient id="paw3D" cx="38%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="#454545"/>
+            <stop offset="60%" stop-color="#1F1F1F"/>
+            <stop offset="100%" stop-color="#0A0A0A"/>
+          </radialGradient>
+          <radialGradient id="pad3D" cx="40%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#FFD1DC"/>
+            <stop offset="55%" stop-color="#F59AB1"/>
+            <stop offset="100%" stop-color="#DC718C"/>
+          </radialGradient>
+          <radialGradient id="cheek3D" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FF9EB6" stop-opacity=".75"/>
+            <stop offset="65%" stop-color="#FFB6C9" stop-opacity=".35"/>
+            <stop offset="100%" stop-color="#FFB6C9" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="eyeOrb" cx="36%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="#3A3A3A"/>
+            <stop offset="50%" stop-color="#161616"/>
+            <stop offset="100%" stop-color="#000000"/>
+          </radialGradient>
+          <radialGradient id="nose3D" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#4B4B4B"/>
+            <stop offset="60%" stop-color="#1A1A1A"/>
+            <stop offset="100%" stop-color="#050505"/>
+          </radialGradient>
+          <linearGradient id="mouthTongue" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FF8FA3"/>
+            <stop offset="100%" stop-color="#E04F6B"/>
+          </linearGradient>
+          <linearGradient id="mouthInside" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#8C1D2A"/>
+            <stop offset="100%" stop-color="#4E0A12"/>
+          </linearGradient>
+          <filter id="softDrop" x="-15%" y="-15%" width="130%" height="135%">
+            <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#0B2648" flood-opacity=".22"/>
+          </filter>
+        </defs>
+
+        <!-- Ears -->
+        <g filter="url(#softDrop)">
+          <circle cx="108" cy="88" r="40" fill="url(#ear3D)"/>
+          <circle cx="252" cy="88" r="40" fill="url(#ear3D)"/>
+          <circle cx="110" cy="92" r="20" fill="#333" opacity=".6"/>
+          <circle cx="250" cy="92" r="20" fill="#333" opacity=".6"/>
+        </g>
+
+        <!-- 3D Panda Head Sphere -->
+        <ellipse cx="180" cy="165" rx="118" ry="102" fill="url(#head3D)" filter="url(#softDrop)"/>
+
+        <!-- Cheek Blushes -->
+        <ellipse cx="96" cy="192" rx="26" ry="17" fill="url(#cheek3D)"/>
+        <ellipse cx="264" cy="192" rx="26" ry="17" fill="url(#cheek3D)"/>
+
+        <!-- STATE 1: Normal Big 3D Eyes -->
+        <g class="g-eyes-open">
+          <ellipse cx="126" cy="156" rx="32" ry="37" fill="url(#eyeOrb)" transform="rotate(-10 126 156)"/>
+          <ellipse cx="234" cy="156" rx="32" ry="37" fill="url(#eyeOrb)" transform="rotate(10 234 156)"/>
+          <ellipse cx="116" cy="144" rx="11" ry="12" fill="#FFFFFF" opacity=".95"/>
+          <ellipse cx="224" cy="144" rx="11" ry="12" fill="#FFFFFF" opacity=".95"/>
+          <circle cx="134" cy="168" r="5.5" fill="#FFFFFF" opacity=".8"/>
+          <circle cx="242" cy="168" r="5.5" fill="#FFFFFF" opacity=".8"/>
+        </g>
+
+        <!-- STATE 2 & 4: Happy Laughing Eyes (^ ^) -->
+        <g class="g-eyes-happy">
+          <path d="M92 162 Q126 122 160 162" fill="none" stroke="#141414" stroke-width="13" stroke-linecap="round"/>
+          <path d="M200 162 Q234 122 268 162" fill="none" stroke="#141414" stroke-width="13" stroke-linecap="round"/>
+        </g>
+
+        <!-- STATE 3: Peek Eye (Right side eye peeking) -->
+        <g class="g-peek-eye">
+          <ellipse cx="236" cy="156" rx="30" ry="35" fill="url(#eyeOrb)" transform="rotate(10 236 156)"/>
+          <ellipse cx="228" cy="144" rx="10" ry="11" fill="#FFFFFF" opacity=".95"/>
+          <circle cx="244" cy="168" r="5" fill="#FFFFFF" opacity=".8"/>
+        </g>
+
+        <!-- 3D Nose -->
+        <ellipse cx="180" cy="186" rx="16" ry="11" fill="url(#nose3D)"/>
+        <ellipse cx="175" cy="182" rx="5" ry="3" fill="#FFFFFF" opacity=".35"/>
+
+        <!-- Normal Cute Smile -->
+        <g class="g-mouth-normal">
+          <path d="M156 204 Q180 224 204 204" fill="none" stroke="#1A1A1A" stroke-width="7" stroke-linecap="round"/>
+        </g>
+
+        <!-- Laughing Open Happy Mouth -->
+        <g class="g-mouth-laugh">
+          <path d="M148 200 Q180 248 212 200 Z" fill="url(#mouthInside)" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M160 218 Q180 238 200 218 Q180 226 160 218 Z" fill="url(#mouthTongue)"/>
+        </g>
+
+        <!-- 3D Left Paw -->
+        <g class="g-paw-left" filter="url(#softDrop)">
+          <ellipse cx="96" cy="278" rx="38" ry="28" fill="url(#paw3D)"/>
+          <ellipse cx="96" cy="282" rx="13" ry="9.5" fill="url(#pad3D)"/>
+          <ellipse cx="75" cy="268" rx="6.5" ry="7.5" fill="url(#pad3D)"/>
+          <ellipse cx="89" cy="261" rx="6.5" ry="7.5" fill="url(#pad3D)"/>
+          <ellipse cx="103" cy="261" rx="6.5" ry="7.5" fill="url(#pad3D)"/>
+          <ellipse cx="117" cy="268" rx="6.5" ry="7.5" fill="url(#pad3D)"/>
+        </g>
+
+        <!-- 3D Right Paw -->
+        <g class="g-paw-right" filter="url(#softDrop)">
+          <ellipse cx="264" cy="278" rx="38" ry="28" fill="url(#paw3D)"/>
+          <ellipse cx="264" cy="282" rx="13" ry="9.5" fill="url(#pad3D)"/>
+          <ellipse cx="243" cy="268" rx="6.5" ry="7.5" fill="url(#pad3D)"/>
+          <ellipse cx="257" cy="261" rx="6.5" ry="7.5" fill="url(#pad3D)"/>
+          <ellipse cx="271" cy="261" rx="6.5" ry="7.5" fill="url(#pad3D)"/>
+          <ellipse cx="285" cy="268" rx="6.5" ry="7.5" fill="url(#pad3D)"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Bottom White Login Sheet -->
+  <div class="login-sheet" id="loginSheet">
+    <h2 class="login-title">Wapas aa gaye!</h2>
+    <div class="login-sub" id="loginSub">Password daalo aur andar aao</div>
+
+    <div class="field-box">
+      <div class="field-head-row">
+        <span class="flabel">Email</span>
+      </div>
+      <input id="loginEmail" type="email" value="BhattiBricks@gmail.com" readonly>
+    </div>
+
+    <div class="field-box" id="passFieldBox">
+      <div class="field-head-row">
+        <span class="flabel">Password</span>
+        <button type="button" class="pass-toggle-link" id="togglePass">
+          <span class="tg-ico" id="tgIco">👁️</span>
+          <span id="tgText">Show</span>
+        </button>
+      </div>
+      <input id="loginPass" type="password" inputmode="numeric" maxlength="10" placeholder="••••">
+    </div>
+
+    <button class="login-btn" id="loginBtn">Login</button>
+    <div class="login-err" id="loginErr"></div>
+  </div>
+</div>
+
 <div class="app">
   <header class="topbar">
     <div class="brand-wrap">
-      <div class="brand">Bhatti Bricks </div>
-      <h1 id="hName">Bhatti Bricks </h1>
+      <div class="brand">Bhatti Bricks Expert</div>
+      <h1 id="hName">Bhatti Bricks Expert</h1>
     </div>
     <button class="gear-btn" id="btnGear">⚙️</button>
   </header>
@@ -441,10 +991,178 @@ body.dark .bnav-btn{color:#CBD8F6;}
 
 <script>
 /* ============================================================
-   Bhatti Bricks Expert — v6
-   Theme: #F8F0E5 (Cream) + #082052 (Navy)
+   FULL SCREEN LOGIN ANIMATION LOGIC
    ============================================================ */
+const LOGIN_EMAIL = 'BhattiBricks@gmail.com';
+const LOGIN_PASS  = '2006';
 
+const pandaWrap     = document.getElementById('pandaWrap');
+const loginPassEl   = document.getElementById('loginPass');
+const loginEmailEl  = document.getElementById('loginEmail');
+const loginBtnEl    = document.getElementById('loginBtn');
+const loginErrEl    = document.getElementById('loginErr');
+const loginSubEl    = document.getElementById('loginSub');
+const loginSheetEl  = document.getElementById('loginSheet');
+const loginScreenEl = document.getElementById('loginScreen');
+const togglePassEl  = document.getElementById('togglePass');
+const tgIco         = document.getElementById('tgIco');
+const tgText        = document.getElementById('tgText');
+const passFieldBox  = document.getElementById('passFieldBox');
+const loginHeadline = document.getElementById('loginHeadline');
+const hlFirst       = document.getElementById('hlFirst');
+const hlSecond      = document.getElementById('hlSecond');
+
+let passVisible = false;
+
+function setPandaState(state){
+  pandaWrap.classList.remove('state-idle','state-cover','state-peek','state-laugh');
+  if(state && state !== 'state-idle'){
+    pandaWrap.classList.add(state);
+  }
+}
+
+function setHeadline(part1, part2, teal){
+  hlFirst.textContent = part1;
+  hlSecond.textContent = part2;
+  hlSecond.classList.toggle('teal', !!teal);
+  loginHeadline.classList.remove('pop');
+  void loginHeadline.offsetWidth;
+  loginHeadline.classList.add('pop');
+}
+
+function pulsePassBox(){
+  passFieldBox.classList.remove('pulse-anim');
+  void passFieldBox.offsetWidth;
+  passFieldBox.classList.add('pulse-anim');
+}
+
+loginPassEl.addEventListener('focus', function(){
+  loginErrEl.textContent = '';
+  if(loginPassEl.value.length > 0 && loginPassEl.value !== LOGIN_PASS){
+    setPandaState('state-peek');
+    setHeadline('Chupke se', 'jhaanka', true);
+    loginSubEl.textContent = 'Chupke se jhaanka...';
+  } else {
+    setPandaState('state-cover');
+    setHeadline('Aankhein', 'band', true);
+    loginSubEl.textContent = 'Aankhein band...';
+  }
+});
+
+loginPassEl.addEventListener('input', function(){
+  const v = loginPassEl.value;
+  loginErrEl.textContent = '';
+  loginBtnEl.classList.remove('success');
+  loginBtnEl.textContent = 'Login';
+
+  if(v === LOGIN_PASS){
+    setPandaState('state-laugh');
+    setHeadline('Hansi', 'aa gayi', true);
+    loginSubEl.textContent = 'Hansi aa gayi!';
+    loginBtnEl.classList.add('success');
+    loginBtnEl.textContent = '✓ Andar aa jao';
+    setTimeout(successLogin, 720);
+    return;
+  }
+
+  if(v.length > 0){
+    setPandaState('state-peek');
+    setHeadline('Chupke se', 'jhaanka', true);
+    loginSubEl.textContent = 'Chupke se jhaanka...';
+  } else {
+    setPandaState('state-cover');
+    setHeadline('Aankhein', 'band', true);
+    loginSubEl.textContent = 'Aankhein band...';
+  }
+});
+
+loginPassEl.addEventListener('blur', function(){
+  if(loginPassEl.value !== LOGIN_PASS){
+    setTimeout(() => {
+      if(document.activeElement !== loginPassEl && loginPassEl.value !== LOGIN_PASS){
+        setPandaState('state-idle');
+        setHeadline('Panda', 'login', false);
+        loginSubEl.textContent = 'Password daalo aur andar aao';
+      }
+    }, 140);
+  }
+});
+
+/* Show / Hide Password Link with Smooth Animation */
+togglePassEl.addEventListener('click', function(){
+  passVisible = !passVisible;
+  loginPassEl.type = passVisible ? 'text' : 'password';
+
+  togglePassEl.classList.toggle('showing', passVisible);
+  tgIco.textContent = passVisible ? '🙈' : '👁️';
+  tgText.textContent = passVisible ? 'Hide' : 'Show';
+
+  pulsePassBox();
+
+  if(loginPassEl.value === LOGIN_PASS){
+    setPandaState('state-laugh');
+    setHeadline('Hansi', 'aa gayi', true);
+    loginSubEl.textContent = 'Hansi aa gayi!';
+    return;
+  }
+
+  if(passVisible){
+    setPandaState('state-peek');
+    setHeadline('Chupke se', 'jhaanka', true);
+    loginSubEl.textContent = 'Chupke se jhaanka...';
+  } else {
+    setPandaState('state-cover');
+    setHeadline('Aankhein', 'band', true);
+    loginSubEl.textContent = 'Aankhein band...';
+  }
+});
+
+function attemptLogin(){
+  const email = (loginEmailEl.value || '').trim();
+  const pass  = (loginPassEl.value || '').trim();
+
+  if(email.toLowerCase() !== LOGIN_EMAIL.toLowerCase()){
+    loginErrEl.textContent = 'Galat email!';
+    return;
+  }
+  if(pass !== LOGIN_PASS){
+    loginErrEl.textContent = 'Galat password! Dobara check karo.';
+    loginSheetEl.classList.remove('shake');
+    void loginSheetEl.offsetWidth;
+    loginSheetEl.classList.add('shake');
+    setPandaState('state-cover');
+    setHeadline('Aankhein', 'band', true);
+    return;
+  }
+  setPandaState('state-laugh');
+  setHeadline('Hansi', 'aa gayi', true);
+  loginSubEl.textContent = 'Hansi aa gayi!';
+  loginBtnEl.classList.add('success');
+  loginBtnEl.textContent = '✓ Andar aa jao';
+  loginErrEl.textContent = '';
+  setTimeout(successLogin, 720);
+}
+
+loginBtnEl.addEventListener('click', attemptLogin);
+loginPassEl.addEventListener('keydown', function(ev){
+  if(ev.key === 'Enter') attemptLogin();
+});
+
+let loginDone = false;
+function successLogin(){
+  if(loginDone) return;
+  loginDone = true;
+  sessionStorage.setItem('bhatti_logged_in', '1');
+  loginScreenEl.classList.add('hide');
+  setTimeout(() => {
+    loginScreenEl.style.display = 'none';
+    render(true);
+  }, 780);
+}
+
+/* ============================================================
+   BHATTI BRICKS EXPERT — APP LOGIC
+   ============================================================ */
 const LS_KEY = 'bhatti_expert_v2';
 
 const CATS = {
@@ -745,8 +1463,6 @@ function categorySectionHTML(cat, contacts){
 /* ============================================================
    VIEWS
    ============================================================ */
-
-/* ---------- HOME ---------- */
 function viewHome(){
   const t = calcAllTotals();
   const recent = recentActivity(5);
@@ -806,7 +1522,6 @@ function viewHome(){
   '<button class="add-btn" id="btnAddContact">+ Naya Naam</button>';
 }
 
-/* ---------- DETAIL (Formula box removed) ---------- */
 function viewDetail(contactId){
   const c = getContact(contactId);
   if(!c){ go('home'); return ''; }
@@ -860,16 +1575,13 @@ function viewDetail(contactId){
   '</div>';
 }
 
-/* ---------- ALL DETAILS (Day-wise + Date filter + Complete Data) ---------- */
 function viewAllDetails(){
   const t = calcAllTotals();
 
-  // Filter entries by selected date if any
   const filteredEntries = detailDateFilter
     ? state.entries.filter(e => e.date === detailDateFilter)
     : state.entries;
 
-  // Group by date
   const byDate = {};
   for(const e of filteredEntries){
     if(!byDate[e.date]) byDate[e.date] = [];
@@ -948,15 +1660,15 @@ function viewAllDetails(){
   '</div>';
 }
 
-/* ---------- SETTINGS ---------- */
 function viewSettings(){
   const n = state.rates.nikalne;
   const l = state.rates.lane;
   const pinSet = !!state.settings.pin;
 
   return '' +
-  '<div style="padding:12px;">' +
+  '<div style="padding:12px;display:flex;gap:8px;">' +
     '<button class="btn ghost small-btn" id="btnSettingsBack">← Wapas</button>' +
+    '<button class="btn ghost small-btn" id="btnLogout" style="margin-left:auto;">🚪 Logout</button>' +
   '</div>' +
 
   '<div class="card">' +
@@ -1057,7 +1769,7 @@ function settingsContactsHTML(){
 }
 
 /* ============================================================
-   RENDER & NAVIGATION
+   RENDER & NAVIGATION (with Apple-style smooth view animation)
    ============================================================ */
 function pageTitle(){
   if(currentView === 'home') return state.bhattiName;
@@ -1080,8 +1792,9 @@ function updateBottomNav(){
   });
 }
 
-function render(){
+function render(animate){
   const main = document.getElementById('main');
+  if(!main) return;
   let html = '';
 
   if(currentView === 'home')          html = viewHome();
@@ -1093,6 +1806,12 @@ function render(){
   document.getElementById('hName').textContent = pageTitle();
   document.body.classList.toggle('dark', !!state.settings.darkMode);
   updateBottomNav();
+
+  if(animate){
+    main.classList.remove('animate-view');
+    void main.offsetWidth;
+    main.classList.add('animate-view');
+  }
 }
 
 function go(view, param){
@@ -1102,7 +1821,7 @@ function go(view, param){
   }
   currentView = view;
   currentParam = param || null;
-  render();
+  render(true);
   window.scrollTo(0, 0);
 }
 
@@ -1113,7 +1832,8 @@ function openModal(mode, data){
   modalMode = mode;
   modalData = data || {};
   document.getElementById('modal').innerHTML = renderModalContent();
-  document.getElementById('overlay').classList.add('show');
+  const ov = document.getElementById('overlay');
+  ov.classList.add('show');
 }
 
 function closeModal(){
@@ -1267,7 +1987,7 @@ function saveContact(){
   });
   save();
   closeModal();
-  render();
+  render(true);
   toast('✅ Worker add ho gaya');
 }
 
@@ -1287,7 +2007,7 @@ function saveEditContact(){
 
   save();
   closeModal();
-  render();
+  render(true);
   toast('✅ Contact badal gaya');
 }
 
@@ -1315,7 +2035,7 @@ function savePaise(){
   });
   save();
   closeModal();
-  render();
+  render(true);
   toast('✅ Paise entry save ho gayi');
 }
 
@@ -1343,7 +2063,7 @@ function saveBrick(){
   });
   save();
   closeModal();
-  render();
+  render(true);
   toast('✅ Brick entry save ho gayi');
 }
 
@@ -1368,7 +2088,7 @@ function saveEditEntry(){
 
   save();
   closeModal();
-  render();
+  render(true);
   toast('✅ Entry badal gayi');
 }
 
@@ -1382,7 +2102,7 @@ function savePin(){
   state.settings.pin = p1;
   save();
   closeModal();
-  render();
+  render(true);
   toast('✅ PIN set ho gaya');
 }
 
@@ -1401,7 +2121,7 @@ function deleteEntry(id){
 
   state.entries = state.entries.filter(x => x.id !== id);
   save();
-  render();
+  render(true);
   toast('🗑️ Entry delete ho gayi');
 }
 
@@ -1432,7 +2152,7 @@ function saveRates(){
   state.rates.lane = { qty: lq, amount: la };
 
   save();
-  render();
+  render(true);
   toast('✅ Rate save ho gaya');
 }
 
@@ -1441,7 +2161,7 @@ function saveBhattiName(){
   if(!name){ toast('Bhatti ka naam likho'); return; }
   state.bhattiName = name;
   save();
-  render();
+  render(true);
   toast('✅ Naam save ho gaya');
 }
 
@@ -1621,7 +2341,7 @@ document.getElementById('main').addEventListener('click', function(ev){
 
   if(t.id === 'btnClearDateFilter'){
     detailDateFilter = '';
-    render();
+    render(true);
     return;
   }
 
@@ -1629,6 +2349,25 @@ document.getElementById('main').addEventListener('click', function(ev){
     if(prevView === 'detail' && prevParam) go('detail', prevParam);
     else if(prevView === 'alldetails') go('alldetails');
     else go('home');
+    return;
+  }
+  if(t.id === 'btnLogout'){
+    sessionStorage.removeItem('bhatti_logged_in');
+    loginDone = false;
+    loginScreenEl.style.display = 'flex';
+    loginScreenEl.classList.remove('hide');
+    loginPassEl.value = '';
+    passVisible = false;
+    loginPassEl.type = 'password';
+    togglePassEl.classList.remove('showing');
+    tgIco.textContent = '👁️';
+    tgText.textContent = 'Show';
+    loginBtnEl.classList.remove('success');
+    loginBtnEl.textContent = 'Login';
+    loginErrEl.textContent = '';
+    setPandaState('state-idle');
+    setHeadline('Panda', 'login', false);
+    loginSubEl.textContent = 'Password daalo aur andar aao';
     return;
   }
   if(t.id === 'btnSaveRates'){ saveRates(); return; }
@@ -1642,15 +2381,13 @@ document.getElementById('main').addEventListener('click', function(ev){
     state.settings.pin = '';
     sessionStorage.removeItem('bhatti_unlocked');
     save();
-    render();
+    render(true);
     toast('🔓 PIN hata diya');
     return;
   }
 });
 
-/* ============================================================
-   EVENT DELEGATION — MODAL
-   ============================================================ */
+/* ---------- MODAL EVENTS ---------- */
 document.getElementById('modal').addEventListener('click', function(ev){
   const t = ev.target;
   if(t.id === 'm_save_contact'){ saveContact(); return; }
@@ -1690,7 +2427,7 @@ document.getElementById('main').addEventListener('change', function(ev){
 
   if(t.id === 'detailDateFilter'){
     detailDateFilter = t.value;
-    render();
+    render(true);
     return;
   }
 
@@ -1744,7 +2481,7 @@ document.getElementById('btnGear').addEventListener('click', function(){
   }
 });
 
-/* ---------- LOCK SCREEN ---------- */
+/* ---------- PIN LOCK ---------- */
 document.getElementById('lockBtn').addEventListener('click', tryUnlock);
 document.getElementById('lockPin').addEventListener('keydown', function(ev){
   if(ev.key === 'Enter') tryUnlock();
@@ -1757,7 +2494,7 @@ function tryUnlock(){
     sessionStorage.setItem('bhatti_unlocked', '1');
     document.getElementById('lockScreen').classList.remove('show');
     errEl.textContent = '';
-    render();
+    render(true);
   } else {
     errEl.textContent = 'Galat PIN — dobara try karo';
     document.getElementById('lockPin').value = '';
@@ -1778,8 +2515,14 @@ function maybeShowLock(){
    ============================================================ */
 load();
 document.body.classList.toggle('dark', !!state.settings.darkMode);
-if(!maybeShowLock()){
-  render();
+
+if(sessionStorage.getItem('bhatti_logged_in') === '1'){
+  loginDone = true;
+  loginScreenEl.style.display = 'none';
+  if(!maybeShowLock()) render(true);
+} else {
+  loginScreenEl.style.display = 'flex';
+  if(!maybeShowLock()) render(true);
 }
 </script>
 </body>
